@@ -1,0 +1,2656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="Elysium staff hierarchy, responsibilities, permissions and recruitment portal.">
+<title>ELYSIUM — Staff Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#08080c;
+  --surface:#101018;
+  --panel:#15151f;
+  --line:rgba(255,255,255,.075);
+  --gold:#d4af37;
+  --gold2:#f2d685;
+  --text:#f5f1e8;
+  --muted:#c8c0b2;
+  --red:#c85a68;
+  --violet:#9a80d5;
+  --rose:#d56b91;
+  --blue:#82a8c4;
+  --cyan:#7cb9c4;
+  --amber:#d3a05f;
+  --lav:#aa91d2;
+  --radius:18px;
+  --spring:cubic-bezier(.22,1,.36,1);
+  --shadow:0 20px 55px -18px rgba(0,0,0,.85);
+  --dock-shadow:0 15px 38px -12px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:105px;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 520px at 50% -8%,rgba(212,175,55,.11),transparent 62%),
+    radial-gradient(700px 460px at 85% 18%,rgba(154,128,213,.045),transparent 65%),
+    radial-gradient(700px 460px at 12% 45%,rgba(124,185,196,.035),transparent 65%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+body.modal-open,body.application-open{overflow:hidden}
+
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--gold2);
+  outline-offset:4px;
+}
+
+.hidden{display:none!important}
+.display{font-family:Cinzel,serif}
+.muted{color:var(--muted)}
+.gold{color:var(--gold2)}
+
+.wrap{
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* Grain */
+
+.grain-overlay{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  pointer-events:none;
+  opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Typography */
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:.68rem;
+  letter-spacing:.21em;
+  text-transform:uppercase;
+  color:var(--gold2);
+  font-weight:700;
+}
+
+.eyebrow:before,.eyebrow:after{
+  content:"";
+  width:18px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(242,214,133,.6));
+}
+
+.eyebrow:after{
+  background:linear-gradient(90deg,rgba(242,214,133,.6),transparent);
+}
+
+/* Floating navigation */
+
+.dock-wrap{
+  position:fixed;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:40;
+  max-width:calc(100vw - 24px);
+}
+
+.dock{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:6px;
+  border-radius:999px;
+  background:rgba(15,15,22,.84);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.35),
+    var(--dock-shadow);
+}
+
+.dock-nav{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+
+.nav-indicator{
+  position:absolute;
+  top:0;
+  left:0;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,#f6df98,#d9b141 55%,#c29224);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.55),
+    0 6px 18px -4px rgba(212,175,55,.4);
+  transition:transform .42s var(--spring),width .42s var(--spring),opacity .2s;
+  pointer-events:none;
+  z-index:0;
+  opacity:0;
+}
+
+.dock-link{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:.79rem;
+  font-weight:500;
+  color:rgba(245,241,232,.7);
+  white-space:nowrap;
+  transition:color .2s,transform .2s;
+  user-select:none;
+}
+
+.dock-link:hover{color:#fff}
+.dock-link.active{color:#12100a;font-weight:650}
+.dock-link:active{transform:scale(.96)}
+
+.dock-link svg{
+  width:16px;
+  height:16px;
+  stroke:currentColor;
+  stroke-width:1.8;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+
+.dock-sep{
+  width:1px;
+  height:20px;
+  background:rgba(255,255,255,.15);
+  margin:0 5px;
+}
+
+.dock-drafts{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);
+  color:var(--text);
+  border-radius:999px;
+  padding:8px 13px;
+  font-size:.77rem;
+  font-weight:600;
+  transition:background .2s,border-color .2s,color .2s;
+}
+
+.dock-drafts:hover{
+  background:rgba(212,175,55,.12);
+  border-color:rgba(212,175,55,.38);
+  color:var(--gold2);
+}
+
+.count{
+  display:grid;
+  place-items:center;
+  min-width:19px;
+  height:19px;
+  padding:0 5px;
+  border-radius:99px;
+  background:rgba(212,175,55,.2);
+  color:var(--gold2);
+  font-size:.67rem;
+  border:1px solid rgba(212,175,55,.25);
+}
+
+/* Buttons */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,#1b1a23,#121219);
+  color:var(--text);
+  border-radius:11px;
+  padding:11px 18px;
+  font-size:.83rem;
+  font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 20px -8px rgba(0,0,0,.6);
+  transition:transform .2s var(--spring),border-color .2s,box-shadow .2s,background .2s;
+}
+
+.btn:hover{
+  border-color:rgba(242,214,133,.45);
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 28px -10px rgba(0,0,0,.75);
+}
+
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.btn.primary{
+  background:linear-gradient(135deg,#f6df98,#d4af37 58%,#aa8120);
+  color:#12100a;
+  border-color:rgba(255,243,205,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px -8px rgba(212,175,55,.35);
+}
+
+.btn.primary:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 36px -8px rgba(212,175,55,.5);
+}
+
+.btn.ghost{
+  background:rgba(255,255,255,.025);
+  box-shadow:none;
+}
+
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.btn.small{padding:7px 12px;font-size:.73rem;border-radius:9px}
+.btn.danger{color:#e68e94;border-color:rgba(200,90,104,.25)}
+.btn.danger:hover{background:rgba(200,90,104,.1);border-color:rgba(200,90,104,.55)}
+
+/* Hero */
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:155px 0 88px;
+  border-bottom:1px solid var(--line);
+}
+
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(212,175,55,.1);
+  border-radius:50%;
+  width:640px;
+  height:640px;
+  left:50%;
+  top:-430px;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+
+.hero:after{
+  width:840px;
+  height:840px;
+  top:-535px;
+  border-color:rgba(255,255,255,.04);
+}
+
+.hero-glow{
+  position:absolute;
+  width:520px;
+  height:260px;
+  left:50%;
+  top:90px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(212,175,55,.15),transparent 70%);
+  filter:blur(42px);
+  pointer-events:none;
+}
+
+.hero .wrap{position:relative;z-index:1}
+
+.hero h1{
+  font:700 clamp(3.4rem,8.5vw,6.8rem)/1.06 Cinzel,serif;
+  letter-spacing:.14em;
+  margin:22px 0 12px;
+  background:linear-gradient(125deg,#fff8e6,#f2d685 45%,#b58b29);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 12px 32px rgba(212,175,55,.14));
+}
+
+.tagline{
+  font:500 clamp(1rem,2vw,1.38rem) Cinzel,serif;
+  letter-spacing:.13em;
+  color:var(--gold2);
+}
+
+.hero-copy{
+  max-width:670px;
+  margin:22px auto 0;
+  color:var(--muted);
+  font-size:.94rem;
+}
+
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:34px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  max-width:660px;
+  margin:64px auto 0;
+  border-top:1px solid var(--line);
+  padding-top:26px;
+  gap:20px;
+}
+
+.stat b{
+  display:block;
+  font:600 1.9rem Cinzel,serif;
+  color:var(--gold2);
+}
+
+.stat span{
+  font-size:.66rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+
+.hero-server-icon {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 22px;
+  display: block;
+  margin: 0 auto 20px;
+
+  border: 1px solid rgba(212,175,55,.28);
+  box-shadow:
+    0 0 28px rgba(212,175,55,.12),
+    0 12px 35px rgba(0,0,0,.3);
+}
+
+
+/* Sections */
+
+section{padding:88px 0;position:relative}
+
+.section-head{
+  text-align:center;
+  max-width:740px;
+  margin:0 auto 40px;
+}
+
+.section-head h2{
+  font:600 clamp(1.8rem,4vw,2.65rem) Cinzel,serif;
+  margin:10px 0 4px;
+  color:#faf6ed;
+}
+
+.section-head p{color:var(--muted);font-size:.9rem;margin:0}
+
+.ornament{
+  height:1px;
+  width:140px;
+  margin:18px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  position:relative;
+}
+
+.ornament:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:5px;
+  height:5px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--gold2);
+  box-shadow:0 0 10px rgba(242,214,133,.7);
+}
+
+/* Filters */
+
+.filters{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:28px 0 32px;
+}
+
+.chip{
+  border:1px solid rgba(255,255,255,.08);
+  background:#101018;
+  color:var(--muted);
+  border-radius:999px;
+  padding:9px 16px;
+  font-size:.75rem;
+  transition:all .22s var(--spring);
+}
+
+.chip:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.chip.active{
+  color:var(--gold2);
+  border-color:rgba(212,175,55,.45);
+  background:rgba(212,175,55,.12);
+}
+
+/* Role cards */
+
+.role-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.role-card{
+  --accent:var(--gold);
+  --mx:50%;
+  --my:50%;
+  position:relative;
+  text-align:left;
+  padding:25px 24px 23px;
+  border:1px solid rgba(255,255,255,.065);
+  border-radius:var(--radius);
+  background:linear-gradient(160deg,#171720,#0d0d13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -16px rgba(0,0,0,.78);
+  min-height:242px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:transform .3s var(--spring),border-color .3s,box-shadow .3s;
+  cursor:pointer;
+}
+
+.role-card:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:var(--accent);
+  opacity:.8;
+}
+
+.role-card:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(360px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent),transparent 85%),transparent 65%);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s;
+}
+
+.role-card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--accent),transparent 52%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -18px rgba(0,0,0,.9);
+}
+
+.role-card:hover:after{opacity:1}
+.role-card:active{transform:scale(.985)}
+
+.role-card>*{position:relative;z-index:1}
+
+.role-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.role-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:color-mix(in srgb,var(--accent),transparent 87%);
+  border:1px solid color-mix(in srgb,var(--accent),transparent 72%);
+  color:var(--accent);
+  font-size:1.12rem;
+}
+
+.status{
+  font-size:.62rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:600;
+  color:#9fd0aa;
+  border:1px solid rgba(108,170,123,.38);
+  background:rgba(108,170,123,.1);
+  padding:5px 9px;
+  border-radius:999px;
+}
+
+.status.closed{
+  color:#dca7a9;
+  border-color:rgba(200,90,104,.4);
+  background:rgba(200,90,104,.1);
+}
+
+.role-card h3{font:600 1.1rem Cinzel,serif;margin:18px 0 3px}
+.role-dept{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.role-card p{font-size:.81rem;color:var(--muted);margin:12px 0 18px;flex:1}
+.text-link{font-size:.77rem;color:var(--gold2);font-weight:600}
+
+/* Structure */
+
+.structure,.application{
+  background:linear-gradient(180deg,#0c0c12,#101018,#0c0c12);
+  border-block:1px solid var(--line);
+}
+
+.tree{
+  max-width:880px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.tree-node{
+  width:min(380px,100%);
+  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(160deg,#171721,#0f0f16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px -16px rgba(0,0,0,.85);
+  border-radius:15px;
+  padding:16px 18px;
+  text-align:center;
+  transition:transform .25s,border-color .25s;
+}
+
+.tree-node:hover{transform:translateY(-3px);border-color:rgba(242,214,133,.35)}
+.tree-node strong{display:block;font:600 .95rem Cinzel,serif}
+.tree-node small{color:var(--muted);font-size:.72rem}
+
+.tree-connector{
+  height:30px;
+  width:1px;
+  background:linear-gradient(180deg,rgba(242,214,133,.8),rgba(212,175,55,.15));
+}
+
+.tree-branches{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:13px;
+  width:100%;
+  padding-top:16px;
+  position:relative;
+}
+
+.tree-branches:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:10%;
+  right:10%;
+  height:1px;
+  background:rgba(242,214,133,.35);
+}
+
+.tree-branches .tree-node{padding:15px 9px;position:relative}
+.tree-branches .tree-node:before{
+  content:"";
+  position:absolute;
+  top:-16px;
+  left:50%;
+  height:16px;
+  width:1px;
+  background:rgba(242,214,133,.35);
+}
+
+.tree-branches strong{font-size:.79rem}
+.tree-branches small{font-size:.65rem}
+
+.tree-note{
+  text-align:center;
+  color:var(--muted);
+  font-size:.76rem;
+  margin:24px auto 0;
+  max-width:720px;
+}
+
+/* Conduct */
+
+.conduct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+.conduct-item{
+  border:1px solid rgba(255,255,255,.065);
+  background:linear-gradient(160deg,#161620,#0e0e15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px -16px rgba(0,0,0,.78);
+  border-radius:15px;
+  padding:20px 18px;
+  font-size:.8rem;
+  color:#d9d4c9;
+  transition:transform .25s,border-color .25s;
+}
+
+.conduct-item:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.3)}
+
+.conduct-item span{
+  display:block;
+  color:var(--gold2);
+  font:600 .88rem Cinzel,serif;
+  margin-bottom:9px;
+}
+
+.callout{
+  margin-top:24px;
+  border:1px solid rgba(212,175,55,.28);
+  background:linear-gradient(115deg,rgba(212,175,55,.08),#13131c 58%);
+  box-shadow:inset 0 1px 0 rgba(242,214,133,.15),0 16px 36px -18px rgba(0,0,0,.8);
+  border-radius:17px;
+  padding:24px 26px;
+}
+
+.callout h3{font:600 1rem Cinzel,serif;color:var(--gold2);margin:0 0 6px}
+.callout p{font-size:.82rem;color:#d6d0c4;margin:0}
+
+/* Application */
+
+.form-shell{
+  max-width:860px;
+  margin:auto;
+  border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(160deg,#171722,#0e0e15);
+  border-radius:23px;
+  padding:clamp(22px,4vw,42px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--shadow);
+}
+
+.progress-head{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:.7rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-weight:600;
+}
+
+.progress-track{
+  height:6px;
+  border-radius:99px;
+  background:#07070b;
+  border:1px solid rgba(255,255,255,.05);
+  margin:12px 0 22px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:25%;
+  border-radius:99px;
+  background:linear-gradient(90deg,#9e7f1f,#f2d685);
+  box-shadow:0 0 14px rgba(242,214,133,.4);
+  transition:width .35s var(--spring);
+}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:30px}
+
+.step{
+  font-size:.67rem;
+  color:#6c6a77;
+  text-align:center;
+  padding:8px 4px;
+  border-bottom:2px solid rgba(255,255,255,.09);
+  font-weight:600;
+  transition:color .2s,border-color .2s;
+}
+
+.step.active{color:var(--gold2);border-color:var(--gold2)}
+.step.done{color:#9fd0aa;border-color:#6caa7b}
+
+.form-stage{animation:panelIn .32s var(--spring)}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.form-stage h3{font:600 1.2rem Cinzel,serif;margin:0 0 5px}
+.hint{color:var(--muted);font-size:.8rem;margin:0 0 22px}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.76rem;color:#e3ded4;font-weight:600}
+.required{color:var(--gold2)}
+
+input,select,textarea{
+  width:100%;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;
+  background:#0a0a10;
+  color:var(--text);
+  padding:12px 14px;
+  outline:none;
+  font-size:.83rem;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(242,214,133,.58);
+  background:#0d0d14;
+  box-shadow:0 0 0 3px rgba(212,175,55,.12);
+}
+
+input::placeholder,textarea::placeholder{color:#615f6c}
+textarea{min-height:118px;resize:vertical}
+.helper{font-size:.68rem;color:var(--muted)}
+
+.role-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+.role-choice{
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:13px;
+  padding:16px;
+  background:linear-gradient(160deg,#12121b,#0c0c12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  text-align:left;
+  color:var(--text);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+
+.role-choice:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+.role-choice.selected{
+  border-color:rgba(242,214,133,.65);
+  background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(212,175,55,.04));
+  box-shadow:inset 0 1px 0 rgba(242,214,133,.2);
+}
+
+.role-choice strong{display:block;font:600 .88rem Cinzel,serif}
+.role-choice small{color:var(--muted);font-size:.69rem}
+
+.question{
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:14px 0 0;
+  margin:16px 0 0;
+}
+.question label{display:block;font-size:.81rem;font-weight:600;margin-bottom:9px;color:#e7e2d8}
+.question-type{display:block;color:var(--gold2);font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+.choice-list{display:grid;gap:7px;margin:9px 0}
+.choice-option{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.025);color:#ddd7cb;font-size:.76rem;cursor:pointer;transition:border-color .2s,background .2s}
+.choice-option:hover{border-color:rgba(242,214,133,.35);background:rgba(212,175,55,.045)}
+.choice-option:has(input:checked){border-color:rgba(242,214,133,.55);background:rgba(212,175,55,.09)}
+.choice-option input{width:auto;margin:3px 0 0;accent-color:var(--gold2);flex-shrink:0;box-shadow:none}
+.other-detail{margin-top:10px;min-height:82px}
+.question textarea{min-height:92px}
+.counter{text-align:right;color:var(--muted);font-size:.66rem;margin-top:4px}
+
+.checkrow{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  padding:14px 15px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.02);
+  border-radius:11px;
+  margin:10px 0;
+  font-size:.76rem;
+  color:#dad5ca;
+}
+
+.checkrow input{width:auto;margin-top:3px;accent-color:var(--gold);box-shadow:none}
+
+.review-box{
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:13px;
+  padding:20px;
+  background:#0a0a10;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.4);
+}
+
+.review-box h4{font:600 .9rem Cinzel,serif;color:var(--gold2);margin:0 0 12px}
+.review-row{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-row:last-child{border:0}
+.review-row b{display:block;color:var(--muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+
+.notice{
+  margin-top:18px;
+  padding:15px 17px;
+  border:1px solid rgba(212,175,55,.25);
+  border-radius:12px;
+  background:rgba(212,175,55,.065);
+  color:#d8d0bc;
+  font-size:.76rem;
+}
+
+.notice strong{color:var(--gold2)}
+
+.form-actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:28px;
+}
+
+/* Drafts */
+
+.saved-panel{
+  max-width:860px;
+  margin:22px auto 0;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;
+  background:linear-gradient(160deg,#13131b,#0c0c13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -20px rgba(0,0,0,.82);
+  padding:22px 24px;
+}
+
+.saved-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.saved-head h3{font:600 1rem Cinzel,serif;margin:0}
+.draft-list{display:grid;gap:10px;margin-top:16px}
+
+.draft{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 15px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.02);
+  border-radius:11px;
+  transition:border-color .2s;
+}
+
+.draft:hover{border-color:rgba(212,175,55,.25)}
+.draft strong{font-size:.81rem}
+.draft small{display:block;color:var(--muted);font-size:.68rem}
+.draft-actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:.78rem;padding:12px 0}
+
+/* Application overlay */
+.application{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:52;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:30px 0 46px;
+  background:rgba(5,5,9,.94);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.application.application-open{display:block;animation:applicationFade .22s ease-out}
+@keyframes applicationFade{from{opacity:0}to{opacity:1}}
+.application .wrap{width:min(960px,calc(100% - 36px))}
+.application-close-row{display:flex;justify-content:flex-end;margin:0 auto 12px;width:min(960px,calc(100% - 36px))}
+.application-close{border:1px solid rgba(255,255,255,.13);background:#171720;color:var(--text);border-radius:999px;padding:8px 14px;font-size:.75rem}
+.application-close:hover{border-color:rgba(242,214,133,.5);color:var(--gold2)}
+.application .section-head{margin-bottom:22px}
+.application .form-shell{max-height:none}
+.scenario-group{margin-top:14px}
+.scenario-group h4{margin:0 0 4px!important}
+@media(max-width:560px){
+  .application{padding:12px 0 28px}
+  .application-close-row{margin-bottom:8px}
+  .application .form-shell{padding:19px 16px;border-radius:17px}
+  .application .section-head p{font-size:.76rem}
+}
+
+/* Modal */
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:55;
+  background:rgba(4,4,8,.8);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:grid;
+  place-items:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .25s,visibility .25s;
+}
+
+.modal-backdrop.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.modal{
+  width:min(700px,100%);
+  max-height:86vh;
+  overflow:auto;
+  border:1px solid rgba(212,175,55,.32);
+  border-radius:20px;
+  background:linear-gradient(160deg,#171720,#0e0e15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 90px -15px rgba(0,0,0,.95);
+  padding:28px;
+  transform:translateY(12px) scale(.98);
+  transition:transform .3s var(--spring);
+}
+
+.modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.modal h2{font:600 1.5rem Cinzel,serif;margin:6px 0 4px}
+.modal h4{font:600 .84rem Cinzel,serif;color:var(--gold2);margin:22px 0 8px}
+.modal ul{padding-left:20px;color:#dad5cb;font-size:.82rem}
+.modal li{margin:7px 0}
+
+.close{
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);
+  border-radius:9px;
+  color:var(--text);
+  padding:8px 12px;
+  font-size:.77rem;
+}
+
+.close:hover{border-color:rgba(212,175,55,.45);color:var(--gold2)}
+
+/* Toast */
+
+.toast{
+  position:fixed;
+  z-index:70;
+  bottom:26px;
+  left:50%;
+  transform:translate(-50%,12px);
+  opacity:0;
+  pointer-events:none;
+  background:rgba(20,18,13,.95);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(242,214,133,.4);
+  box-shadow:0 16px 36px -10px rgba(0,0,0,.85);
+  border-radius:999px;
+  padding:11px 18px;
+  color:var(--gold2);
+  font-size:.77rem;
+  font-weight:500;
+  transition:opacity .22s,transform .22s var(--spring);
+}
+
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Scroll reveals */
+
+.reveal{
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .55s var(--spring),transform .55s var(--spring);
+  transition-delay:var(--d,0ms);
+}
+
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+
+@media(max-width:900px){
+  .role-grid{grid-template-columns:repeat(2,1fr)}
+  .conduct-grid{grid-template-columns:repeat(2,1fr)}
+  .tree-branches{grid-template-columns:repeat(2,1fr)}
+  .tree-branches:before,.tree-branches .tree-node:before{display:none}
+}
+
+@media(max-width:760px){
+  .dock-wrap{
+    top:auto;
+    bottom:14px;
+    width:calc(100vw - 20px);
+    display:flex;
+    justify-content:center;
+  }
+
+  .dock{
+    max-width:100%;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+
+  .dock::-webkit-scrollbar{display:none}
+  .dock-link{padding:10px 12px;gap:0}
+  .dock-link span{display:none}
+  .dock-link svg{width:18px;height:18px}
+  .dock-sep{margin:0 3px}
+  .dock-drafts{padding:9px 11px}
+  .dock-drafts .draft-label{display:none}
+  .hero{padding:105px 0 64px}
+  .toast{bottom:84px}
+}
+
+@media(max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  section{padding:68px 0}
+  .hero h1{letter-spacing:.09em}
+  .stats{margin-top:42px;gap:8px}
+  .stat b{font-size:1.5rem}
+  .stat span{font-size:.58rem}
+  .role-grid,.conduct-grid,.field-grid,.role-choice-grid{grid-template-columns:1fr}
+  .role-card{min-height:0}
+  .tree-branches{gap:9px}
+  .tree-branches .tree-node{padding:13px 6px}
+  .tree-branches strong{font-size:.69rem}
+  .tree-branches small{font-size:.59rem}
+  .form-actions{flex-direction:column-reverse}
+  .form-actions .btn{width:100%}
+  .draft{align-items:flex-start;flex-direction:column}
+  .modal{padding:20px}
+  .saved-panel{padding:18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+
+<div class="dock-wrap">
+<header class="dock">
+<nav class="dock-nav" id="dockNav" aria-label="Primary navigation">
+<div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+
+<a class="dock-link active" href="#top" data-nav="top" aria-label="Overview" title="Overview">
+<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/></svg>
+<span>Overview</span>
+</a>
+
+<a class="dock-link" href="#hierarchy" data-nav="hierarchy" aria-label="Hierarchy" title="Hierarchy">
+<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/></svg>
+<span>Hierarchy</span>
+</a>
+
+<a class="dock-link" href="#conduct" data-nav="conduct" aria-label="Conduct" title="Conduct">
+<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+<span>Conduct</span>
+</a>
+
+<a class="dock-link" href="#apply" data-nav="apply" aria-label="Apply" title="Apply">
+<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+<span>Apply</span>
+</a>
+</nav>
+
+<div class="dock-sep"></div>
+
+<button type="button" class="dock-drafts" id="myDraftsBtn" aria-label="My application drafts">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+<span class="draft-label">Drafts</span>
+<span class="count" id="draftCount">0</span>
+</button>
+</header>
+</div>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="top">
+<div class="hero-glow"></div>
+
+<div class="wrap">
+
+<img
+  src="./assets/elysium-server-icon.webp"
+  alt="Elysium server icon"
+  class="hero-server-icon reveal"
+  style="--d:40ms"
+>
+
+<div class="eyebrow reveal">Internal staff documentation &amp; recruitment</div>
+
+<h1 class="reveal" style="--d:60ms">ELYSIUM</h1>
+
+<div class="hero-actions reveal" style="--d:210ms">
+<a class="btn primary" href="#apply">Begin application</a>
+<a class="btn" href="#hierarchy">Explore the hierarchy ↓</a>
+</div>
+
+<div class="stats reveal" style="--d:260ms">
+<div class="stat"><b>6</b><span>Defined positions</span></div>
+<div class="stat"><b>6</b><span>Recruitable roles</span></div>
+<div class="stat"><b>1</b><span>Shared standard</span></div>
+</div>
+</div>
+</section>
+
+<!-- HIERARCHY -->
+
+<section id="hierarchy">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div class="eyebrow">I · Overview &amp; positions</div>
+<h2>Staff Hierarchy</h2>
+<div class="ornament"></div>
+<p>Explore the authority, permissions, responsibilities and expectations attached to every position.</p>
+</div>
+
+<div class="filters reveal">
+<button class="chip active" data-filter="all">All positions · 6</button>
+<button class="chip" data-filter="open">Open recruitment · 6</button>
+</div>
+
+<div class="role-grid" id="roleGrid"></div>
+</div>
+</section>
+
+<!-- STRUCTURE -->
+
+<section class="structure">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div class="eyebrow">Reporting relationships</div>
+<h2>How Elysium is organised</h2>
+<div class="ornament"></div>
+<p>Administration sits above the staff structure. Archivists oversee the staff team. Chasseurs handle general moderation while the four specialist departments operate within their own areas of responsibility.</p>
+</div>
+
+<div class="tree reveal">
+
+<div class="tree-node" style="border-color:rgba(154,128,213,.45)">
+<strong style="color:#b097e8">ARCHIVISTS</strong>
+<small>Senior moderation · Staff oversight and escalation</small>
+</div>
+
+<div class="tree-connector"></div>
+
+<div class="tree-branches">
+<div class="tree-node" style="border-color:rgba(213,107,145,.42)">
+<strong style="color:#e482a7">CHASSEURS</strong>
+<small>General moderation</small>
+</div>
+
+<div class="tree-node" style="border-color:rgba(130,168,196,.38)">
+<strong style="color:#8cb3cf">CURATORS</strong>
+<small>Community</small>
+</div>
+
+<div class="tree-node" style="border-color:rgba(124,185,196,.38)">
+<strong style="color:#83c3ce">SCRIBES</strong>
+<small>Communications</small>
+</div>
+
+<div class="tree-node" style="border-color:rgba(211,160,95,.38)">
+<strong style="color:#dda967">ARTISANS</strong>
+<small>Creative</small>
+</div>
+
+<div class="tree-node" style="border-color:rgba(170,145,210,.38)">
+<strong style="color:#b49bdc">THE MASQUERARDE</strong>
+<small>Events</small>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONDUCT -->
+
+<section id="conduct">
+<div class="wrap">
+
+<div class="section-head reveal">
+<div class="eyebrow">III · Standards of Elysium</div>
+<h2>Staff Conduct &amp; Expectations</h2>
+<div class="ornament"></div>
+<p>Every staff member is expected to uphold the same baseline of professionalism, fairness and accountability.</p>
+</div>
+
+<div class="conduct-grid" id="conductGrid"></div>
+
+<div class="callout reveal">
+<h3>Accountability</h3>
+<p>Staff members are expected to remain active and fulfil their departmental responsibilities. Misuse of permissions, repeated misconduct or failure to carry out assigned duties may result in an internal review and appropriate administrative action.</p>
+</div>
+
+</div>
+</section>
+
+<!-- APPLICATION -->
+
+<section class="application" id="apply" aria-hidden="true">
+<div class="application-close-row"><button type="button" class="application-close" id="closeApplication">Close application ✕</button></div>
+<div class="wrap">
+
+<div class="section-head reveal">
+<div class="eyebrow">Official recruitment portal</div>
+<h2>Staff Application</h2>
+<div class="ornament"></div>
+<p>Complete the four stages carefully. Your progress is saved as a private draft in this browser until you export it or connect a real submission backend.</p>
+</div>
+
+<div class="form-shell reveal">
+
+<form id="applicationForm" novalidate>
+
+<div class="progress-head">
+<span id="stepLabel">Step 1 of 4 · Position</span>
+<span id="stepPercent">25%</span>
+</div>
+
+<div class="progress-track">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="steps">
+<div class="step active" data-step="1">01 · Position</div>
+<div class="step" data-step="2">02 · Profile</div>
+<div class="step" data-step="3">03 · Scenarios</div>
+<div class="step" data-step="4">04 · Review</div>
+</div>
+
+<!-- STAGE 1 -->
+
+<div class="form-stage" data-stage="1">
+<h3>Choose your position</h3>
+<p class="hint">Select one of the six positions currently open for recruitment.</p>
+<div class="role-choice-grid" id="roleChoices"></div>
+</div>
+
+<!-- STAGE 2 -->
+
+<div class="form-stage hidden" data-stage="2">
+<h3>Applicant profile</h3>
+<p class="hint">Provide accurate details so the Elysium staff team can identify and contact you.</p>
+
+<div class="field-grid">
+
+<div class="field">
+<label for="discordName">Discord username <span class="required">*</span></label>
+<input id="discordName" autocomplete="off" placeholder="@username" required maxlength="100">
+</div>
+
+<div class="field">
+<label for="discordDisplayName">Discord Name <span class="required">*</span></label>
+<input id="discordDisplayName" autocomplete="off" placeholder="Your Discord display name" required maxlength="100">
+</div>
+
+<div class="field">
+<label for="country">Country <span class="required">*</span></label>
+<input id="country" autocomplete="country-name" placeholder="Your country" required maxlength="100">
+</div>
+
+<div class="field full">
+<label for="experience">Previous experience <span class="muted">(optional)</span></label>
+<textarea id="experience" maxlength="1800" placeholder="Share any previous staff, moderation, or community experience. You can leave this blank if you have none."></textarea>
+<span class="helper">Previous experience is helpful context, but it is not a requirement.</span>
+</div>
+
+</div>
+</div>
+
+<!-- STAGE 3 -->
+
+<div class="form-stage hidden" data-stage="3">
+<h3 id="scenarioHeading">Department scenarios</h3>
+<p class="hint" id="scenarioHint">Complete three situational judgement questions, then answer two descriptive questions. Choose the option that best reflects your approach, or select Other to add your own response.</p>
+
+<div id="scenarioFields"></div>
+
+<div class="field" style="margin-top:20px">
+<label for="portfolio">Portfolio / relevant links (optional)</label>
+<input id="portfolio" type="url" placeholder="https://...">
+<span class="helper">Especially useful for Artisans, but optional for every role.</span>
+</div>
+</div>
+
+<!-- STAGE 4 -->
+
+<div class="form-stage hidden" data-stage="4">
+<h3>Conduct agreement &amp; final review</h3>
+<p class="hint">Review your answers and confirm that you understand the responsibilities attached to this position.</p>
+
+<div id="reviewContent" class="review-box"></div>
+
+<label class="checkrow">
+<input type="checkbox" id="agreeConduct">
+<span>I have read and agree to uphold all eight points of Elysium's Staff Conduct &amp; Expectations.</span>
+</label>
+
+<label class="checkrow">
+<input type="checkbox" id="agreeAuthority">
+<span>I understand my position's permissions and the reporting and escalation structure. I will not act outside my assigned authority unless authorised.</span>
+</label>
+
+<label class="checkrow">
+<input type="checkbox" id="agreeAccountability">
+<span>I understand that staff authority comes with accountability and that misconduct or failure to fulfil duties may result in internal review.</span>
+</label>
+
+<div class="notice">
+<strong>Submission status:</strong>
+This standalone page cannot deliver applications to Elysium by itself. Use Save draft or Export for Discord until a secure submission backend is configured.
+</div>
+</div>
+
+<div class="form-actions">
+
+<button type="button" class="btn ghost" id="prevBtn" disabled>
+← Previous
+</button>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+<button type="button" class="btn" id="saveDraftBtn">Save draft</button>
+<button type="button" class="btn primary" id="nextBtn">Next step →</button>
+<button type="submit" class="btn primary hidden" id="exportBtn">Export for Discord</button>
+</div>
+
+</div>
+</form>
+</div>
+
+<!-- DRAFT PANEL -->
+
+<div class="saved-panel reveal" id="draftPanel">
+
+<div class="saved-head">
+<h3>My application drafts</h3>
+<span class="muted" style="font-size:.7rem">Stored only in this browser</span>
+</div>
+
+<div id="draftList" class="draft-list">
+<div class="empty">No saved drafts yet.</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- ROLE MODAL -->
+
+<div class="modal-backdrop" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+
+<div class="modal" tabindex="-1">
+
+<div class="modal-head">
+<div>
+<div class="eyebrow" id="modalDept"></div>
+<h2 id="modalTitle"></h2>
+<p class="muted" id="modalAuthority" style="font-size:.78rem;margin:0"></p>
+</div>
+
+<button type="button" class="close" id="closeModal">Close ✕</button>
+</div>
+
+<p id="modalSummary" class="muted" style="font-size:.85rem;margin-top:16px"></p>
+
+<h4>Permissions &amp; access</h4>
+<ul id="modalPermissions"></ul>
+
+<h4>Explicit responsibilities</h4>
+<ul id="modalResponsibilities"></ul>
+
+<h4>Expectations</h4>
+<p id="modalExpectations" style="font-size:.82rem;color:#dad5cb"></p>
+
+<div id="modalAction" style="margin-top:22px"></div>
+
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* =========================================
+   ELYSIUM DATA
+========================================= */
+
+const ROLES = [
+
+{
+id:'archivists',
+name:'Archivists',
+dept:'Senior Moderation',
+authority:'Highest staff position',
+status:'open',
+accent:'#9a80d5',
+icon:'◈',
+summary:'Senior moderators who supervise the moderation team, review escalations and handle situations requiring expanded moderation authority.',
+permissions:[
+'Manage Nicknames (server-level)',
+'Timeout Members (server-level)',
+'Mention @everyone and @here; mention relevant roles',
+'Mute members in voice channels',
+'Deafen members in voice channels',
+'Disconnect members from voice channels',
+'All Chasseur moderation capabilities',
+'Access and review staff reports and departmental escalations'
+],
+responsibilities:[
+'Supervise Chasseurs and oversee routine moderation standards.',
+'Review Curator reports submitted in #curator-reports promptly.',
+'Intervene in serious or complicated disciplinary situations.',
+'Maintain consistency and impartiality in moderation decisions.',
+'Address staff-related disputes, misconduct and performance concerns.',
+'Coordinate with specialist departments when issues cross departmental boundaries.'
+],
+expect:'Archivists must use their expanded authority proportionately, document significant decisions and avoid conflicts of interest.'
+},
+{
+id:'chasseurs',
+name:'Chasseurs',
+dept:'General Moderation',
+authority:'General staff moderation',
+status:'open',
+accent:'#d56b91',
+icon:'✦',
+summary:'The primary moderation team responsible for enforcing server rules and maintaining a respectful environment.',
+permissions:[
+'Manage Nicknames (server-level)',
+'Timeout Members (server-level)',
+'Access to relevant moderation and staff channels'
+],
+responsibilities:[
+'Monitor conversations and enforce established server rules.',
+'Address inappropriate or disruptive behaviour and member conflicts.',
+'Issue proportionate timeouts when justified.',
+'Correct inappropriate nicknames.',
+'Respond to member reports and document significant moderation actions.',
+'Escalate serious incidents, staff complaints and uncertain cases to Archivists.'
+],
+expect:'Chasseurs must exercise impartial judgement, apply rules consistently and never use moderation permissions to settle personal disputes.'
+},
+{
+id:'curators',
+name:'Curators',
+dept:'Community Management',
+authority:'Community engagement & reporting',
+status:'open',
+accent:'#82a8c4',
+icon:'✧',
+summary:'Community stewards who keep conversations active, welcome members and maintain community decorum without holding disciplinary permissions.',
+permissions:[
+'View Channel in #curator-reports',
+'Send Messages in #curator-reports',
+'Read Message History in #curator-reports',
+'Attach Files and Embed Links in #curator-reports',
+'Access to relevant community-management channels',
+'No timeout or nickname-management permissions by default'
+],
+responsibilities:[
+'Encourage meaningful conversations and help prevent community inactivity.',
+'Welcome new members and help them integrate into Elysium.',
+'Promote respectful communication and maintain community decorum.',
+'Identify concerning behaviour, recurring tensions and emerging issues.',
+'Submit clear, timely reports in #curator-reports with member IDs, context, timestamps and relevant evidence.',
+'Flag urgent concerns so Archivists can review them promptly.'
+],
+expect:'Curators are observers and community facilitators, not junior moderators. They should report facts rather than rumours and avoid public confrontations.'
+},
+{
+id:'scribes',
+name:'Scribes',
+dept:'Communications',
+authority:'Announcement management',
+status:'open',
+accent:'#7cb9c4',
+icon:'✎',
+summary:'The official communicators of Elysium, responsible for publishing accurate, clear and timely announcements.',
+permissions:[
+'View Channel and Read Message History in the designated announcement channel',
+'Send Messages in the designated announcement channel',
+'Embed Links in the announcement channel, if required',
+'No general channel-management permissions by default'
+],
+responsibilities:[
+'Prepare and publish official server announcements.',
+'Communicate approved updates, changes and upcoming activities.',
+'Verify facts and dates with relevant staff before publication.',
+'Maintain Elysium’s established writing style and presentation.',
+'Coordinate with Archivists and relevant departments when information needs approval.'
+],
+expect:'Scribes must be accurate, clear and reliable. They should not publish unverified policy changes or represent personal opinions as official server positions.'
+},
+{
+id:'artisans',
+name:'Artisans',
+dept:'Creative Management',
+authority:'Designated art-channel management',
+status:'open',
+accent:'#d3a05f',
+icon:'❖',
+summary:'Creative-space managers who maintain and organise Elysium’s art-related channels and encourage artistic participation.',
+permissions:[
+'Manage Channels — only in designated art-related channels',
+'Manage Messages — only in designated art-related channels',
+'Manage Webhooks — only in designated art-related channels',
+'No server-wide equivalents of these permissions'
+],
+responsibilities:[
+'Create, edit and organise designated art-related channels.',
+'Moderate and remove messages within those creative spaces when necessary.',
+'Create, edit and remove webhooks used in designated art channels.',
+'Keep channel layouts, topics and creative spaces organised.',
+'Encourage members to share artwork and participate in creative activities.',
+'Escalate serious member-conduct issues outside the art remit to Chasseurs or Archivists.'
+],
+expect:'Artisans’ management authority is limited to the art channels explicitly assigned by administration.'
+},
+{
+id:'masquerarde',
+name:'The Masquerarde',
+dept:'Event Management',
+authority:'Discord event coordination',
+status:'open',
+accent:'#aa91d2',
+icon:'✧',
+summary:'Event planners responsible for creating memorable activities and coordinating the practical details of community events.',
+permissions:[
+'Create Events',
+'Manage Events — edit and cancel server events',
+'Access to designated event-planning channels and resources'
+],
+responsibilities:[
+'Develop event concepts suited to Elysium’s community.',
+'Create and schedule Discord events with accurate times, descriptions and locations.',
+'Edit event details or cancel events when plans change.',
+'Coordinate event announcements with Scribes and Archivists.',
+'Prepare rules, schedules, staffing requirements and contingency plans.',
+'Gather participant feedback and use it to improve future events.'
+],
+expect:'The Masquerarde should plan ahead, communicate schedule changes promptly and coordinate with other departments.'
+}
+];
+
+const CONDUCT=[
+'Treat every member respectfully, regardless of rank or personal relationship.',
+'Remain impartial and assess situations using evidence rather than assumptions.',
+'Use assigned permissions only for legitimate role-related purposes.',
+'Communicate professionally with members and fellow staff.',
+'Fulfil the responsibilities attached to your position and communicate when unavailable.',
+'Respect the escalation structure and do not claim authority you have not been given.',
+'Keep internal staff discussions, reports and applicant information confidential.',
+'Never use staff authority to settle personal disagreements or retaliate.'
+];
+
+const QUESTIONS={
+archivists:{
+choice:[
+{q:'A staff member reports that a Chasseur repeatedly uses moderation tools inconsistently. What is your first response?',options:['Review the available evidence and relevant moderation records before reaching a conclusion.','Immediately remove the Chasseur’s permissions to prevent further issues.','Ask the reporting member and the Chasseur to settle the disagreement privately.','Other']},
+{q:'Two staff members disagree about how a difficult moderation case should be handled. What is the best way to proceed?',options:['Clarify the facts, consult the relevant rules and reach a consistent decision with a documented rationale.','Let the more senior staff member decide without further discussion.','Choose the option that is likely to cause the least disagreement.','Other']},
+{q:'A situation involves serious risk to the server and appears to exceed your authority. What should you do?',options:['Secure what you reasonably can within your authority and escalate promptly to the Admin or Owner.','Handle the entire situation yourself to avoid delays.','Wait until another staff member notices and takes responsibility.','Other']}
+],
+descriptive:[
+'How would you build accountability across the staff team while keeping moderation fair, consistent and respectful?',
+'Describe how you would handle a complaint involving a staff member you are personally close to. Explain how you would protect impartiality and confidentiality.'
+]},
+chasseurs:{
+choice:[
+{q:'Two members are exchanging hostile messages and continue after being asked to stop. What should you do?',options:['Intervene calmly, apply the relevant rules proportionately and document the incident.','Issue the strongest available punishment to end the argument quickly.','Take no action unless another member files a formal report.','Other']},
+{q:'You discover that a close friend has broken a server rule. How should you respond?',options:['Apply the same process and standards you would use for any member, while declaring a possible conflict if needed.','Give them a private warning and avoid recording it.','Ask another member to intervene without explaining why.','Other']},
+{q:'A member asks you to take an action that is outside your assigned permissions or authority. What is the right response?',options:['Explain the limit, preserve relevant context and refer the matter to an Archivist.','Use another staff member’s account or permissions to complete the request.','Make an exception because the member insists it is urgent.','Other']}
+],
+descriptive:[
+'Walk through how you would assess a heated dispute from the first report to the final action. Include what you would document and how you would communicate with everyone involved.',
+'How would you remain approachable to members while still enforcing rules consistently, including when someone challenges your decision?'
+]},
+curators:{
+choice:[
+{q:'A new member joins, but the community is quiet and nobody welcomes them. What would you do?',options:['Welcome them naturally, point them towards useful channels and encourage conversation without forcing it.','Send repeated messages until they respond.','Assume they prefer to be left alone and do nothing.','Other']},
+{q:'You notice repeated targeted comments between two groups, but you do not have moderation permissions. What is the best response?',options:['Record the relevant context and report it through the correct channel to staff with authority.','Publicly confront both groups and demand an explanation.','Threaten members with punishments you cannot issue.','Other']},
+{q:'A member shares a concern about another member but provides little context. What should you do?',options:['Listen without promising an outcome, ask for relevant details and pass the concern on appropriately.','Treat the allegation as confirmed and warn the accused member.','Dismiss it because there is not enough information yet.','Other']}
+],
+descriptive:[
+'What practical, sustainable activities would you introduce to help members connect and keep the community active without relying on constant pings?',
+'What information makes a useful report to the moderation team? Explain how you would separate direct observations from assumptions or hearsay.'
+]},
+scribes:{
+choice:[
+{q:'You are preparing an announcement, but two staff members give you conflicting details. What should you do?',options:['Pause publication and verify the correct information with the responsible staff member.','Publish both versions and let members decide which is correct.','Choose the detail that sounds more plausible.','Other']},
+{q:'An announcement has already been published with an incorrect date. How should you respond?',options:['Correct it promptly, clearly note the change and inform the relevant staff.','Delete the announcement without explanation.','Leave it as it is to avoid drawing attention to the mistake.','Other']},
+{q:'A staff member asks you to publish an unverified claim about a member or event. What is the best response?',options:['Do not publish it; request verification and follow the appropriate confidentiality standards.','Publish it because the request came from staff.','Rewrite it vaguely so it cannot be traced to a source.','Other']}
+],
+descriptive:[
+'Write a clear, polished announcement for a fictional Elysium community showcase. Include a title, purpose, date placeholder and instructions for participation.',
+'How would you maintain a consistent Elysium voice across announcements while making sure information remains accurate, accessible and timely?'
+]},
+artisans:{
+choice:[
+{q:'A member submits creative work that includes material which may not belong to them. What should you do?',options:['Ask for proper attribution or clarification before featuring it, and follow the server’s content rules.','Feature it anyway because the work looks good.','Publicly accuse the member of stealing it.','Other']},
+{q:'A creative project is falling behind because contributors are unclear about their tasks. What is your best next step?',options:['Clarify the goal, divide work into manageable tasks and agree on realistic deadlines.','Take over every task yourself.','Cancel the project without checking whether the team needs support.','Other']},
+{q:'A member criticises a design you created for Elysium. How should you handle the feedback?',options:['Consider whether the feedback is useful, ask for specifics if needed and respond professionally.','Dismiss the feedback because you created the design.','Argue until the member agrees with your choices.','Other']}
+],
+descriptive:[
+'How would you plan and organise a creative contribution for Elysium from the initial idea through feedback and final delivery?',
+'Describe the creative skills or tools you could contribute to the department and how you would collaborate with people whose approaches differ from yours.'
+]},
+masquerarde:{
+choice:[
+{q:'An event host becomes unavailable shortly before a scheduled event. What should happen next?',options:['Activate a backup plan, notify the relevant staff and communicate any changes clearly to participants.','Cancel immediately without checking whether another host is available.','Continue as planned and hope someone takes over.','Other']},
+{q:'An event is receiving very little interest before it begins. What is the most useful response?',options:['Review timing and promotion, make participation clearer and coordinate a measured reminder.','Send repeated mass pings until enough people join.','Blame the community and abandon the event.','Other']},
+{q:'During an event, a disagreement between participants starts disrupting the activity. What should you do?',options:['Pause or adapt the activity if needed, apply event rules fairly and involve moderation staff when appropriate.','Ignore it so the schedule is not interrupted.','Remove everyone involved from the event immediately.','Other']}
+],
+descriptive:[
+'Propose an original Elysium event. Explain its concept, intended participants, format, basic schedule, staffing needs and how members would take part.',
+'How would you evaluate whether an event was successful, gather useful feedback and turn that feedback into improvements for the next event?'
+]}
+};
+
+/* =========================================
+   STATE & HELPERS
+========================================= */
+
+const STORAGE='elysium_staff_portal_drafts_v3';
+
+let step=1;
+let selected=null;
+let currentDraftId=null;
+let toastTimer=null;
+let deleteTimer=null;
+let pendingDeleteId=null;
+let previousFocus=null;
+let autosaveTimer=null;
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+})[c]);
+
+function notify(message){
+  const toast=$('#toast');
+  toast.textContent=message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2800);
+}
+
+function makeRef(){
+  const random=globalThis.crypto?.randomUUID
+    ?crypto.randomUUID().replace(/-/g,'').slice(0,10)
+    :Math.random().toString(36).slice(2,12).toUpperCase();
+
+  return 'ELY-'+random.toUpperCase();
+}
+
+function getRole(id){
+  return ROLES.find(r=>r.id===id);
+}
+
+function safeDate(date){
+  const d=new Date(date);
+  return Number.isNaN(d.getTime())?'Unknown date':d.toLocaleString();
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+const navIndicator=$('#navIndicator');
+const dockLinks=$$('.dock-link');
+
+let activeNav='top';
+let navLocked=false;
+let navLockTimer=null;
+
+function moveIndicator(link,instant=false){
+  if(!link)return;
+
+  const nav=$('#dockNav');
+  const navRect=nav.getBoundingClientRect();
+  const rect=link.getBoundingClientRect();
+
+  if(instant)navIndicator.style.transition='none';
+
+  navIndicator.style.width=rect.width+'px';
+  navIndicator.style.transform=`translateX(${rect.left-navRect.left}px)`;
+  navIndicator.style.opacity='1';
+
+  if(instant){
+    navIndicator.offsetHeight;
+    navIndicator.style.transition='';
+  }
+}
+
+function setActiveNav(id,instant=false){
+  activeNav=id;
+
+  dockLinks.forEach(link=>{
+    const active=link.dataset.nav===id;
+    link.classList.toggle('active',active);
+
+    if(active)moveIndicator(link,instant);
+  });
+}
+
+dockLinks.forEach(link=>{
+  link.addEventListener('click',()=>{
+    setActiveNav(link.dataset.nav);
+
+    navLocked=true;
+    clearTimeout(navLockTimer);
+
+    navLockTimer=setTimeout(()=>{
+      navLocked=false;
+    },700);
+  });
+});
+
+window.addEventListener('resize',()=>{
+  const link=dockLinks.find(x=>x.dataset.nav===activeNav);
+  moveIndicator(link,true);
+});
+
+const spyObserver=new IntersectionObserver(entries=>{
+  if(navLocked)return;
+
+  const visible=entries
+    .filter(e=>e.isIntersecting)
+    .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+
+  if(visible.length)setActiveNav(visible[0].target.id);
+
+},{
+  rootMargin:'-25% 0px -55% 0px',
+  threshold:[0,.1,.25,.5]
+});
+
+['top','hierarchy','conduct','apply'].forEach(id=>{
+  const element=document.getElementById(id);
+  if(element)spyObserver.observe(element);
+});
+
+/* =========================================
+   SCROLL REVEALS
+========================================= */
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+
+function observeReveals(root=document){
+  root.querySelectorAll('.reveal:not(.in-view)').forEach(el=>{
+    revealObserver.observe(el);
+  });
+}
+
+/* =========================================
+   ROLE CARDS
+========================================= */
+
+function renderRoles(filter='all'){
+  const roles=ROLES.filter(r=>
+    filter==='all'||
+    (filter==='open'&&r.status==='open')||
+    (filter==='closed'&&r.status==='closed')
+  );
+
+  $('#roleGrid').innerHTML=roles.map((r,i)=>`
+    <article
+      class="role-card reveal"
+      tabindex="0"
+      role="button"
+      aria-label="Explore ${esc(r.name)}"
+      style="--accent:${r.accent};--d:${i*45}ms"
+      data-role="${r.id}"
+    >
+      <div class="role-top">
+        <span class="role-icon">${r.icon}</span>
+        <span class="status ${r.status==='closed'?'closed':''}">
+          ${r.status==='open'?'Recruiting':'Internal only'}
+        </span>
+      </div>
+
+      <h3>${esc(r.name)}</h3>
+      <div class="role-dept">${esc(r.dept)}</div>
+      <p>${esc(r.summary)}</p>
+      <span class="text-link">Explore position →</span>
+    </article>
+  `).join('');
+
+  $$('.role-card').forEach(card=>{
+    card.addEventListener('click',()=>openRole(card.dataset.role));
+
+    card.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        openRole(card.dataset.role);
+      }
+    });
+
+    card.addEventListener('pointermove',e=>{
+      const rect=card.getBoundingClientRect();
+      card.style.setProperty('--mx',`${e.clientX-rect.left}px`);
+      card.style.setProperty('--my',`${e.clientY-rect.top}px`);
+    });
+  });
+
+  observeReveals($('#roleGrid'));
+}
+
+$$('[data-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    $$('[data-filter]').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+    renderRoles(button.dataset.filter);
+  });
+});
+
+/* =========================================
+   ROLE MODAL
+========================================= */
+
+function openRole(id){
+  const role=getRole(id);
+  if(!role)return;
+
+  previousFocus=document.activeElement;
+
+  $('#modalDept').textContent=role.dept;
+  $('#modalTitle').textContent=role.name;
+  $('#modalAuthority').textContent=role.authority;
+  $('#modalSummary').textContent=role.summary;
+
+  $('#modalPermissions').innerHTML=role.permissions
+    .map(x=>`<li>${esc(x)}</li>`).join('');
+
+  $('#modalResponsibilities').innerHTML=role.responsibilities
+    .map(x=>`<li>${esc(x)}</li>`).join('');
+
+  $('#modalExpectations').textContent=role.expect;
+
+  $('#modalAction').innerHTML=role.status==='open'
+    ?`<a class="btn primary" href="#apply" data-modal-apply="${role.id}">Apply for this position</a>`
+    :'<span class="status closed">Not open to public applications</span>';
+
+  const backdrop=$('#roleModal');
+  backdrop.classList.add('open');
+  backdrop.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-open');
+
+  $('#closeModal').focus();
+}
+
+function closeModal(){
+  const backdrop=$('#roleModal');
+
+  if(!backdrop.classList.contains('open'))return;
+
+  backdrop.classList.remove('open');
+  backdrop.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-open');
+
+  if(previousFocus?.isConnected)previousFocus.focus();
+}
+
+$('#closeModal').addEventListener('click',closeModal);
+
+$('#roleModal').addEventListener('click',e=>{
+  if(e.target===e.currentTarget)closeModal();
+});
+
+document.addEventListener('keydown',e=>{
+  const backdrop=$('#roleModal');
+
+  if(!backdrop.classList.contains('open'))return;
+
+  if(e.key==='Escape'){
+    closeModal();
+    return;
+  }
+
+  if(e.key!=='Tab')return;
+
+  const focusable=[...backdrop.querySelectorAll(
+    'button:not(:disabled),a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+  )];
+
+  if(!focusable.length)return;
+
+  const first=focusable[0];
+  const last=focusable[focusable.length-1];
+
+  if(e.shiftKey&&document.activeElement===first){
+    e.preventDefault();
+    last.focus();
+  }else if(!e.shiftKey&&document.activeElement===last){
+    e.preventDefault();
+    first.focus();
+  }
+});
+
+$('#modalAction').addEventListener('click',e=>{
+  const link=e.target.closest('[data-modal-apply]');
+  if(!link)return;
+
+  const id=link.dataset.modalApply;
+
+  closeModal();
+  chooseRole(id);
+  goStep(1);
+
+  openApplication();
+});
+
+/* =========================================
+   APPLICATION WINDOW
+========================================= */
+
+function openApplication(){
+  const panel=$('#apply');
+  panel.classList.add('application-open');
+  panel.setAttribute('aria-hidden','false');
+  document.body.classList.add('application-open');
+  panel.scrollTop=0;
+  setTimeout(()=>$('#closeApplication').focus(),30);
+}
+
+function closeApplication(){
+  const panel=$('#apply');
+  panel.classList.remove('application-open');
+  panel.setAttribute('aria-hidden','true');
+  document.body.classList.remove('application-open');
+}
+
+$('#closeApplication').addEventListener('click',closeApplication);
+
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href="#apply"]');
+  if(!link)return;
+  if(link.hasAttribute('data-modal-apply'))return;
+  e.preventDefault();
+  openApplication();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#apply').classList.contains('application-open'))closeApplication();
+});
+
+/* =========================================
+   CONDUCT
+========================================= */
+
+function renderConduct(){
+  $('#conductGrid').innerHTML=CONDUCT.map((item,i)=>`
+    <div class="conduct-item reveal" style="--d:${i*40}ms">
+      <span>0${i+1}</span>
+      ${esc(item)}
+    </div>
+  `).join('');
+
+  observeReveals($('#conductGrid'));
+}
+
+/* =========================================
+   FORM STATE
+========================================= */
+
+function renderChoices(){
+  $('#roleChoices').innerHTML=ROLES
+    .filter(r=>r.status==='open')
+    .map(r=>`
+      <button type="button" class="role-choice" data-choice="${r.id}">
+        <strong>${esc(r.name)}</strong>
+        <small>${esc(r.dept)} · ${esc(r.authority)}</small>
+      </button>
+    `).join('');
+
+  $$('[data-choice]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      chooseRole(button.dataset.choice);
+    });
+  });
+
+  updateChoiceSelection();
+}
+
+function updateChoiceSelection(){
+  $$('.role-choice').forEach(button=>{
+    const active=button.dataset.choice===selected;
+
+    button.classList.toggle('selected',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+}
+
+function renderQuestions(restoreAnswers=[]){
+  const role=getRole(selected);
+  if(!role)return;
+
+  const set=QUESTIONS[selected];
+  $('#scenarioHeading').textContent=`${role.name} · Department scenarios`;
+  $('#scenarioHint').textContent='First, choose the response that best reflects your judgement in each situation. Select Other if you would approach it differently and add an explanation if you wish. Then complete both descriptive questions.';
+
+  const choiceMarkup=set.choice.map((item,i)=>`
+    <section class="question">
+      <span class="question-type">Situational judgement · ${String(i+1).padStart(2,'0')} of 03</span>
+      <label>${i+1}. ${esc(item.q)}</label>
+      <div class="choice-list">
+        ${item.options.map((option,j)=>`
+          <label class="choice-option">
+            <input type="radio" name="choice${i}" value="${j}" ${j===3?'data-other-option="true"':''}>
+            <span>${esc(option)}</span>
+          </label>
+        `).join('')}
+      </div>
+      <textarea class="other-detail hidden" id="other${i}" maxlength="1200" placeholder="Describe how you would approach this situation (optional)…" aria-label="Optional explanation for question ${i+1}"></textarea>
+      <span class="helper">The Other explanation is optional.</span>
+    </section>
+  `).join('');
+
+  const descriptiveMarkup=set.descriptive.map((question,i)=>`
+    <section class="question">
+      <span class="question-type">Descriptive response · 0${i+1} of 02</span>
+      <label for="answer${i+3}">${i+4}. ${esc(question)}</label>
+      <textarea id="answer${i+3}" data-descriptive="${i}" maxlength="2200" placeholder="Write a considered response…"></textarea>
+      <div class="counter"><span id="count${i+3}">0</span> / 2200</div>
+    </section>
+  `).join('');
+
+  $('#scenarioFields').innerHTML=`<div class="scenario-group"><h4 class="display">Part A · Situational judgement</h4>${choiceMarkup}</div><div class="scenario-group" style="margin-top:22px"><h4 class="display">Part B · Descriptive responses</h4>${descriptiveMarkup}</div>`;
+
+  for(let i=0;i<3;i++){
+    const saved=restoreAnswers[i]||{};
+    if(saved.choice!==undefined&&saved.choice!==null){
+      const radio=$(`input[name="choice${i}"][value="${saved.choice}"]`);
+      if(radio)radio.checked=true;
+    }
+    const other=$(`#other${i}`);
+    if(other){
+      other.value=saved.otherDetail||'';
+      other.classList.toggle('hidden',!$(`input[name="choice${i}"][value="3"]`)?.checked);
+      other.addEventListener('input',scheduleAutosave);
+    }
+    $$(`input[name="choice${i}"]`).forEach(radio=>radio.addEventListener('change',()=>{
+      other.classList.toggle('hidden',radio.value!=='3');
+      scheduleAutosave();
+    }));
+  }
+
+  for(let i=0;i<2;i++){
+    const index=i+3;
+    const input=$(`#answer${index}`);
+    input.value=restoreAnswers[index]?.answer||'';
+    $(`#count${index}`).textContent=input.value.length;
+    input.addEventListener('input',()=>{
+      $(`#count${index}`).textContent=input.value.length;
+      scheduleAutosave();
+    });
+  }
+}
+function value(id){
+  return $(`#${id}`).value.trim();
+}
+
+function collect(){
+  const role=getRole(selected);
+  const set=QUESTIONS[selected];
+  const answers=[
+    ...set.choice.map((item,i)=>{
+      const chosen=$(`input[name="choice${i}"]:checked`);
+      const choiceIndex=chosen?Number(chosen.value):null;
+      return{
+        type:'choice',
+        question:item.q,
+        choice:choiceIndex,
+        answer:choiceIndex===null?'':item.options[choiceIndex],
+        otherDetail:$(`#other${i}`)?.value.trim()||''
+      };
+    }),
+    ...set.descriptive.map((question,i)=>({
+      type:'descriptive',
+      question,
+      answer:$(`#answer${i+3}`)?.value.trim()||''
+    }))
+  ];
+
+  return{
+    roleId:selected,
+    roleName:role?.name||'',
+    department:role?.dept||'',
+    discordName:value('discordName'),
+    discordDisplayName:value('discordDisplayName'),
+    country:value('country'),
+    experience:value('experience'),
+    answers,
+    portfolio:value('portfolio'),
+    updatedAt:new Date().toISOString()
+  };
+}
+function chooseRole(id){
+  const role=getRole(id);
+
+  if(!role||role.status!=='open')return;
+
+  const previousRole=selected;
+  const previousAnswers=previousRole===id?collect().answers:[];
+
+  selected=id;
+  updateChoiceSelection();
+  renderQuestions(previousAnswers);
+
+  renderReview();
+  scheduleAutosave();
+}
+
+/* =========================================
+   VALIDATION
+========================================= */
+
+function validate(n){
+  let message='';
+
+  if(n===1&&!selected){
+    message='Select a position to continue.';
+  }
+
+  if(n===2){
+    const required=['discordName','discordDisplayName','country'];
+
+    if(required.some(id=>!value(id))){
+      message='Complete all required profile fields.';
+    }
+  }
+
+  if(n===3){
+    const missingChoice=[0,1,2].some(i=>!$(`input[name="choice${i}"]:checked`));
+    const missingDescriptive=[3,4].some(i=>!$(`#answer${i}`)?.value.trim());
+
+    if(missingChoice){
+      message='Choose an option for all three situational judgement questions.';
+    }else if(missingDescriptive){
+      message='Complete both descriptive responses before continuing.';
+    }else if(value('portfolio')){
+      try{
+        const url=new URL(value('portfolio'));
+        if(!['http:','https:'].includes(url.protocol))message='Portfolio links must use HTTP or HTTPS.';
+      }catch{message='Enter a valid portfolio URL.';}
+    }
+  }
+
+  if(n===4){
+    if(!$('#agreeConduct').checked||
+       !$('#agreeAuthority').checked||
+       !$('#agreeAccountability').checked){
+      message='Confirm all three agreements before exporting.';
+    }
+  }
+
+  if(message){
+    notify(message);
+    return false;
+  }
+
+  return true;
+}
+
+/* =========================================
+   STEP NAVIGATION
+========================================= */
+
+function goStep(target){
+  if(target>step&&!validate(step))return;
+
+  step=Math.max(1,Math.min(4,target));
+
+  $$('[data-stage]').forEach(stage=>{
+    stage.classList.toggle(
+      'hidden',
+      Number(stage.dataset.stage)!==step
+    );
+  });
+
+  $$('.step').forEach(el=>{
+    const number=Number(el.dataset.step);
+
+    el.classList.toggle('active',number===step);
+    el.classList.toggle('done',number<step);
+  });
+
+  const labels=['Position','Profile','Scenarios','Review'];
+
+  $('#stepLabel').textContent=`Step ${step} of 4 · ${labels[step-1]}`;
+  $('#stepPercent').textContent=`${step*25}%`;
+  $('#progressFill').style.width=`${step*25}%`;
+
+  $('#prevBtn').disabled=step===1;
+  $('#nextBtn').classList.toggle('hidden',step===4);
+  $('#exportBtn').classList.toggle('hidden',step!==4);
+
+  if(step===4)renderReview();
+
+  scheduleAutosave();
+
+  // Keep each new stage anchored at its heading instead of retaining the
+  // previous stage's scroll position inside the application overlay.
+  requestAnimationFrame(()=>{
+    const activeStage=document.querySelector(`[data-stage="${step}"]`);
+    const heading=activeStage?.querySelector('h3, h4, input, textarea');
+    if(!heading)return;
+    const panel=$('#apply');
+    const top=heading.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-18;
+    panel.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  });
+}
+
+$('#prevBtn').addEventListener('click',()=>goStep(step-1));
+$('#nextBtn').addEventListener('click',()=>goStep(step+1));
+
+/* =========================================
+   REVIEW
+========================================= */
+
+function renderReview(){
+  if(!selected)return;
+
+  const data=collect();
+
+  const rows=[
+    ['Discord username',data.discordName],
+    ['Discord Name',data.discordDisplayName],
+    ['Country',data.country],
+    ['Previous experience',data.experience||'Not provided'],
+
+    ...data.answers.map((answer,i)=>[
+      `${answer.type==='choice'?'Situational judgement':'Descriptive response'} ${answer.type==='choice'?i+1:i-2}`,
+      answer.type==='choice'
+        ? `${answer.answer||'Not answered'}${answer.choice===3&&answer.otherDetail?`\nAdditional explanation: ${answer.otherDetail}`:''}`
+        : answer.answer||'Not answered'
+    ]),
+    ['Portfolio',data.portfolio||'Not provided']
+  ];
+
+  $('#reviewContent').innerHTML=`
+    <h4>${esc(data.roleName)} · Applicant dossier</h4>
+    ${rows.map(([label,content])=>`
+      <div class="review-row">
+        <b>${esc(label)}</b>
+        ${esc(content)}
+      </div>
+    `).join('')}
+  `;
+}
+
+/* =========================================
+   STORAGE
+========================================= */
+
+function drafts(){
+  try{
+    const data=JSON.parse(localStorage.getItem(STORAGE)||'[]');
+    return Array.isArray(data)?data:[];
+  }catch(error){
+    console.error('Draft storage read failed:',error);
+    return[];
+  }
+}
+
+function saveDrafts(data){
+  try{
+    localStorage.setItem(STORAGE,JSON.stringify(data));
+    updateDraftUI();
+    return true;
+  }catch(error){
+    console.error('Draft storage failed:',error);
+    notify('Unable to save. Browser storage may be full or unavailable.');
+    return false;
+  }
+}
+
+function persistCurrent(){
+  if(!selected)return false;
+
+  const data=collect();
+
+  currentDraftId ||=makeRef();
+
+  data.draftId=currentDraftId;
+  data.savedAt=new Date().toISOString();
+
+  const existing=drafts().filter(d=>d.draftId!==currentDraftId);
+
+  return saveDrafts([data,...existing].slice(0,10));
+}
+
+function scheduleAutosave(){
+  clearTimeout(autosaveTimer);
+
+  if(!selected)return;
+
+  autosaveTimer=setTimeout(()=>{
+    persistCurrent();
+  },650);
+}
+
+function saveCurrent(){
+  if(!selected){
+    notify('Choose a position before saving a draft.');
+    return;
+  }
+
+  clearTimeout(autosaveTimer);
+
+  if(persistCurrent()){
+    notify('Draft saved in this browser.');
+  }
+}
+
+function loadDraft(id){
+  const draft=drafts().find(d=>d.draftId===id);
+
+  if(!draft)return;
+
+  const role=getRole(draft.roleId);
+
+  if(!role||role.status!=='open'){
+    notify('This draft references an unavailable position.');
+    return;
+  }
+
+  currentDraftId=id;
+
+  selected=role.id;
+
+  renderChoices();
+  renderQuestions(draft.answers||[]);
+
+  const fields={
+    discordName:draft.discordName,
+    discordDisplayName:draft.discordDisplayName,
+    country:draft.country,
+    experience:draft.experience,
+    portfolio:draft.portfolio
+  };
+
+  Object.entries(fields).forEach(([id,val])=>{
+    $(`#${id}`).value=val||'';
+  });
+
+
+  $('#agreeConduct').checked=false;
+  $('#agreeAuthority').checked=false;
+  $('#agreeAccountability').checked=false;
+
+  renderReview();
+  goStep(1);
+
+  $('#apply').scrollIntoView({behavior:'smooth'});
+
+  notify('Draft loaded.');
+}
+
+function deleteDraft(id){
+  if(pendingDeleteId!==id){
+    pendingDeleteId=id;
+
+    updateDraftUI();
+    notify('Click Confirm again to delete this draft.');
+
+    clearTimeout(deleteTimer);
+
+    deleteTimer=setTimeout(()=>{
+      pendingDeleteId=null;
+      updateDraftUI();
+    },4000);
+
+    return;
+  }
+
+  pendingDeleteId=null;
+  clearTimeout(deleteTimer);
+
+  if(currentDraftId===id)currentDraftId=null;
+
+  saveDrafts(drafts().filter(d=>d.draftId!==id));
+
+  notify('Local draft deleted.');
+}
+
+function updateDraftUI(){
+  const data=drafts();
+
+  $('#draftCount').textContent=data.length;
+
+  if(!data.length){
+    $('#draftList').innerHTML=
+      '<div class="empty">No saved drafts yet. Your work will appear here after you begin an application.</div>';
+
+    return;
+  }
+
+  $('#draftList').innerHTML=data.map(d=>`
+    <div class="draft">
+      <div>
+        <strong>${esc(d.roleName||'Unselected position')}</strong>
+        <small>
+          ${esc(d.discordName||'Unnamed applicant')}
+          · Saved ${esc(safeDate(d.savedAt||d.updatedAt))}
+        </small>
+      </div>
+
+      <div class="draft-actions">
+        <button class="btn small" data-load="${esc(d.draftId)}">Open</button>
+        <button class="btn small" data-export="${esc(d.draftId)}">Export</button>
+        <button class="btn small danger" data-delete="${esc(d.draftId)}">
+          ${pendingDeleteId===d.draftId?'Confirm?':'Delete'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+
+  $$('[data-load]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      loadDraft(button.dataset.load);
+    });
+  });
+
+  $$('[data-export]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const draft=drafts().find(d=>d.draftId===button.dataset.export);
+      if(draft)downloadOrCopy(draft);
+    });
+  });
+
+  $$('[data-delete]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      deleteDraft(button.dataset.delete);
+    });
+  });
+}
+
+/* =========================================
+   MARKDOWN EXPORT
+========================================= */
+
+function markdown(data){
+  return[
+    '# ELYSIUM — Staff Application',
+    `**Reference:** ${data.refId||'Draft — not submitted'}`,
+    `**Position:** ${data.roleName} · ${data.department}`,
+    `**Prepared:** ${new Date().toLocaleString()}`,
+    '',
+    '## Applicant profile',
+    `- **Discord username:** ${data.discordName}`,
+    `- **Discord Name:** ${data.discordDisplayName}`,
+    `- **Country:** ${data.country}`,
+    '',
+    '**Previous experience:**',
+    data.experience||'Not provided',
+    '',
+    '## Department scenarios',
+    '### Part A · Situational judgement',
+    ...(data.answers||[]).filter(answer=>answer.type==='choice').flatMap((answer,i)=>[
+      `**${i+1}. ${answer.question}**`,
+      `Selected: ${answer.answer||'Not answered'}`,
+      ...(answer.choice===3&&answer.otherDetail?[`Additional explanation: ${answer.otherDetail}`]:[]),
+      ''
+    ]),
+    '### Part B · Descriptive responses',
+    ...(data.answers||[]).filter(answer=>answer.type==='descriptive').flatMap((answer,i)=>[
+      `**${i+1}. ${answer.question}**`,
+      answer.answer||'Not answered',
+      ''
+    ]),
+    ...(data.portfolio?[`**Portfolio:** ${data.portfolio}`]:[]),
+    '',
+    '*Applicant confirms agreement with Elysium Staff Conduct, permissions and escalation standards.*'
+  ].join('\n');
+}
+
+async function downloadOrCopy(data){
+  const text=markdown(data);
+
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      notify('Application copied. Paste it into your Elysium application channel.');
+      return;
+    }
+  }catch(error){
+    console.warn('Clipboard API unavailable:',error);
+  }
+
+  const textarea=document.createElement('textarea');
+  textarea.value=text;
+  textarea.style.position='fixed';
+  textarea.style.opacity='0';
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  let copied=false;
+
+  try{
+    copied=document.execCommand('copy');
+  }catch(error){
+    console.warn('Clipboard fallback failed:',error);
+  }
+
+  textarea.remove();
+
+  if(copied){
+    notify('Application copied. Paste it into Discord.');
+    return;
+  }
+
+  const blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const anchor=document.createElement('a');
+
+  anchor.href=url;
+  anchor.download=`${(data.roleName||'elysium-application')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g,'-')}.md`;
+
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  notify('Markdown application downloaded.');
+}
+
+function exportCurrent(){
+  if(!validate(4))return;
+
+  const data=collect();
+
+  data.refId=makeRef();
+  data.exportedAt=new Date().toISOString();
+
+  downloadOrCopy(data);
+}
+
+/* =========================================
+   EVENTS
+========================================= */
+
+$('#saveDraftBtn').addEventListener('click',saveCurrent);
+
+$('#applicationForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  exportCurrent();
+});
+
+$('#myDraftsBtn').addEventListener('click',()=>{
+  $('#draftPanel').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+});
+
+const profileFields=[
+  'discordName',
+  'discordDisplayName',
+  'country',
+  'experience',
+  'portfolio'
+];
+
+profileFields.forEach(id=>{
+  const element=$(`#${id}`);
+
+  element.addEventListener('input',()=>{
+    if(step===4)renderReview();
+    scheduleAutosave();
+  });
+
+  element.addEventListener('change',scheduleAutosave);
+});
+
+/* =========================================
+   INITIALISATION
+========================================= */
+
+renderRoles();
+renderConduct();
+renderChoices();
+updateDraftUI();
+observeReveals();
+
+window.addEventListener('load',()=>{
+  setActiveNav('top',true);
+});
+
+</script>
+</body>
+</html>
