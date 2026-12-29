@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
 <meta name="description" content="Elysium staff hierarchy, responsibilities, permissions and recruitment portal.">
 <title>ELYSIUM — Staff Portal</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -40,6 +40,8 @@
 html{
   scroll-behavior:smooth;
   scroll-padding-top:105px;
+  overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
 }
 
 body{
@@ -54,7 +56,7 @@ body{
   line-height:1.62;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 
 body.modal-open,body.application-open{overflow:hidden}
@@ -338,19 +340,6 @@ select:focus-visible,textarea:focus-visible{
   filter:drop-shadow(0 12px 32px rgba(212,175,55,.14));
 }
 
-.tagline{
-  font:500 clamp(1rem,2vw,1.38rem) Cinzel,serif;
-  letter-spacing:.13em;
-  color:var(--gold2);
-}
-
-.hero-copy{
-  max-width:670px;
-  margin:22px auto 0;
-  color:var(--muted);
-  font-size:.94rem;
-}
-
 .hero-actions{
   display:flex;
   justify-content:center;
@@ -382,61 +371,46 @@ select:focus-visible,textarea:focus-visible{
   color:var(--muted);
 }
 
-
-.hero-server-icon {
-  width: 78px;
-  height: 78px;
-  object-fit: cover;
-  border-radius: 22px;
-  display: block;
-  margin: 0 auto 20px;
-
-  border: 1px solid rgba(212,175,55,.28);
+.hero-server-icon{
+  width:78px;
+  height:78px;
+  object-fit:cover;
+  border-radius:22px;
+  display:block;
+  margin:0 auto 20px;
+  border:1px solid rgba(212,175,55,.28);
   box-shadow:
     0 0 28px rgba(212,175,55,.12),
     0 12px 35px rgba(0,0,0,.3);
 }
 
-.founder-signature {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 12px auto 30px;
+.founder-signature{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin:12px auto 30px;
 }
 
-.founder-caption {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: rgba(225, 190, 195, 0.55);
-  margin-bottom: 7px;
+.founder-caption{
+  font-size:9px;
+  letter-spacing:3px;
+  color:rgba(225,190,195,.55);
+  margin-bottom:7px;
 }
 
-.founder-name {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+.founder-name{
+  display:flex;
+  align-items:center;
+  gap:9px;
 }
 
-.founder-name > span:first-child {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  color: #f0dadd;
+.founder-name > span:first-child{
+  font-family:"Cormorant Garamond",Cinzel,serif;
+  font-size:27px;
+  font-weight:600;
+  letter-spacing:5px;
+  color:#f0dadd;
 }
-
-.founder-mark {
-  font-size: 12px;
-  color: #bd6575;
-}
-
-.founder-title {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: rgba(189, 101, 117, 0.85);
-  margin-top: 5px;
-}
-
 
 /* Sections */
 
@@ -509,6 +483,16 @@ section{padding:88px 0;position:relative}
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:18px;
+}
+
+.swipe-hint{
+  display:none;
+  text-align:center;
+  font-size:.66rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:-12px 0 12px;
 }
 
 .role-card{
@@ -667,14 +651,6 @@ section{padding:88px 0;position:relative}
 
 .tree-branches strong{font-size:.79rem}
 .tree-branches small{font-size:.65rem}
-
-.tree-note{
-  text-align:center;
-  color:var(--muted);
-  font-size:.76rem;
-  margin:24px auto 0;
-  max-width:720px;
-}
 
 /* Conduct */
 
@@ -932,6 +908,7 @@ textarea{min-height:118px;resize:vertical}
   z-index:52;
   overflow-y:auto;
   overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
   padding:30px 0 46px;
   background:rgba(5,5,9,.94);
   backdrop-filter:blur(16px);
@@ -947,12 +924,6 @@ textarea{min-height:118px;resize:vertical}
 .application .form-shell{max-height:none}
 .scenario-group{margin-top:14px}
 .scenario-group h4{margin:0 0 4px!important}
-@media(max-width:560px){
-  .application{padding:12px 0 28px}
-  .application-close-row{margin-bottom:8px}
-  .application .form-shell{padding:19px 16px;border-radius:17px}
-  .application .section-head p{font-size:.76rem}
-}
 
 /* Modal */
 
@@ -982,6 +953,7 @@ textarea{min-height:118px;resize:vertical}
   width:min(700px,100%);
   max-height:86vh;
   overflow:auto;
+  -webkit-overflow-scrolling:touch;
   border:1px solid rgba(212,175,55,.32);
   border-radius:20px;
   background:linear-gradient(160deg,#171720,#0e0e15);
@@ -1051,13 +1023,17 @@ textarea{min-height:118px;resize:vertical}
   .conduct-grid{grid-template-columns:repeat(2,1fr)}
   .tree-branches{grid-template-columns:repeat(2,1fr)}
   .tree-branches:before,.tree-branches .tree-node:before{display:none}
+  .tree-branches .tree-node:last-child{grid-column:1/-1;max-width:100%}
 }
 
 @media(max-width:760px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
   .dock-wrap{
     top:auto;
-    bottom:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
     width:calc(100vw - 20px);
+    padding:0 8px;
     display:flex;
     justify-content:center;
   }
@@ -1069,33 +1045,131 @@ textarea{min-height:118px;resize:vertical}
   }
 
   .dock::-webkit-scrollbar{display:none}
-  .dock-link{padding:10px 12px;gap:0}
+  .dock-link{
+    min-width:44px;
+    min-height:44px;
+    padding:10px 12px;
+    gap:0;
+    justify-content:center;
+  }
   .dock-link span{display:none}
   .dock-link svg{width:18px;height:18px}
   .dock-sep{margin:0 3px}
-  .dock-drafts{padding:9px 11px}
+  .dock-drafts{min-height:44px;padding:0 13px}
   .dock-drafts .draft-label{display:none}
-  .hero{padding:105px 0 64px}
-  .toast{bottom:84px}
+
+  .hero{padding:56px 0 42px}
+  .hero-server-icon{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
+  section{padding:44px 0}
+  .section-head{margin-bottom:24px}
+  .filters{margin:16px 0 18px}
+
+  /* Horizontal snap carousel for roles to avoid tall vertical webtoon scroll */
+  .swipe-hint{display:block}
+  .role-grid{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:14px;
+    padding:0 14px 8px;
+    margin:0 -14px;
+    scrollbar-width:none;
+  }
+  .role-grid::-webkit-scrollbar{display:none}
+  .role-card{
+    flex:0 0 min(82vw,320px);
+    scroll-snap-align:start;
+    min-height:205px;
+    padding:18px 18px 16px;
+  }
+  .role-card h3{margin:12px 0 2px;font-size:1.02rem}
+  .role-card p{margin:8px 0 12px;font-size:.77rem}
+
+  /* Tight 2-column conduct grid */
+  .conduct-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .conduct-item{padding:12px 12px;font-size:.72rem;line-height:1.45;border-radius:12px}
+  .conduct-item span{font-size:.76rem;margin-bottom:4px}
+  .callout{margin-top:14px;padding:16px 18px}
+
+  /* Compact hierarchy tree */
+  .tree-connector{height:18px}
+  .tree-node{padding:12px 12px}
+  .tree-branches{gap:8px;padding-top:0}
+  .tree-branches .tree-node{padding:11px 8px}
+  .tree-branches strong{font-size:.72rem}
+  .tree-branches small{font-size:.6rem}
+
+  /* Prevent iOS Safari auto-zoom on form inputs */
+  input,select,textarea{font-size:16px}
+
+  /* Bottom-sheet modal on mobile */
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{
+    width:100%;
+    max-height:88dvh;
+    border-radius:24px 24px 0 0;
+    border-bottom:none;
+    border-left:none;
+    border-right:none;
+    padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+    transform:translateY(100%);
+  }
+  .modal-backdrop.open .modal{transform:translateY(0)}
+
+  /* Sticky close bar in application overlay */
+  .application{padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+  .application-close-row{
+    position:sticky;
+    top:0;
+    z-index:10;
+    width:100%;
+    margin:0 0 16px;
+    padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+    background:rgba(8,8,12,.85);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+
+  .steps{gap:4px}
+  .step{font-size:.62rem;padding:8px 2px}
+
+  .toast{
+    bottom:calc(84px + env(safe-area-inset-bottom));
+    width:max-content;
+    max-width:calc(100vw - 32px);
+    text-align:center;
+  }
 }
 
 @media(max-width:560px){
   .wrap{width:calc(100% - 28px)}
-  section{padding:68px 0}
-  .hero h1{letter-spacing:.09em}
-  .stats{margin-top:42px;gap:8px}
-  .stat b{font-size:1.5rem}
-  .stat span{font-size:.58rem}
-  .role-grid,.conduct-grid,.field-grid,.role-choice-grid{grid-template-columns:1fr}
-  .role-card{min-height:0}
-  .tree-branches{gap:9px}
-  .tree-branches .tree-node{padding:13px 6px}
-  .tree-branches strong{font-size:.69rem}
-  .tree-branches small{font-size:.59rem}
+  .hero h1{
+    font-size:clamp(2.5rem,12.5vw,3.4rem);
+    letter-spacing:.08em;
+    margin:14px 0 8px;
+  }
+  .founder-signature{margin:8px auto 18px}
+  .hero-actions{
+    flex-direction:column;
+    width:100%;
+    max-width:290px;
+    margin:20px auto 0;
+    gap:10px;
+  }
+  .hero-actions .btn{width:100%}
+  .stats{margin-top:28px;gap:6px;padding-top:18px}
+  .stat b{font-size:1.4rem}
+  .stat span{font-size:.55rem;letter-spacing:.08em}
+  .field-grid,.role-choice-grid{grid-template-columns:1fr}
   .form-actions{flex-direction:column-reverse}
   .form-actions .btn{width:100%}
   .draft{align-items:flex-start;flex-direction:column}
-  .modal{padding:20px}
+  .draft-actions{width:100%}
+  .draft-actions .btn{flex:1}
+  .application .form-shell{padding:19px 16px;border-radius:17px}
+  .application .section-head p{font-size:.76rem}
   .saved-panel{padding:18px}
 }
 
@@ -1173,11 +1247,11 @@ textarea{min-height:118px;resize:vertical}
 <h1 class="reveal" style="--d:60ms">ELYSIUM</h1>
 
 <div class="founder-signature reveal" style="--d:100ms">
-  <span class="founder-caption">ESTABLISHED & OVERSEEN BY</span>
-
+  <span class="founder-caption">ESTABLISHED &amp; OVERSEEN BY</span>
   <div class="founder-name">
     <span>THEOS</span>
   </div>
+</div>
 
 <div class="hero-actions reveal" style="--d:210ms">
 <a class="btn primary" href="#apply">Begin application</a>
@@ -1205,10 +1279,11 @@ textarea{min-height:118px;resize:vertical}
 </div>
 
 <div class="filters reveal">
-<button class="chip active" data-filter="all">All positions · 6</button>
-<button class="chip" data-filter="open">Open recruitment · 6</button>
+<button type="button" class="chip active" data-filter="all">All positions · 6</button>
+<button type="button" class="chip" data-filter="open">Open recruitment · 6</button>
 </div>
 
+<div class="swipe-hint" aria-hidden="true">Swipe to browse roles →</div>
 <div class="role-grid" id="roleGrid"></div>
 </div>
 </section>
@@ -1289,13 +1364,13 @@ textarea{min-height:118px;resize:vertical}
 
 <!-- APPLICATION -->
 
-<section class="application" id="apply" aria-hidden="true">
+<section class="application" id="apply" role="dialog" aria-modal="true" aria-labelledby="applyHeading" aria-hidden="true">
 <div class="application-close-row"><button type="button" class="application-close" id="closeApplication">Close application ✕</button></div>
 <div class="wrap">
 
 <div class="section-head reveal">
 <div class="eyebrow">Official recruitment portal</div>
-<h2>Staff Application</h2>
+<h2 id="applyHeading">Staff Application</h2>
 <div class="ornament"></div>
 <p>Complete the four stages carefully. Your progress is saved as a private draft in this browser until you export it or connect a real submission backend.</p>
 </div>
@@ -2164,6 +2239,7 @@ function renderQuestions(restoreAnswers=[]){
     });
   }
 }
+
 function value(id){
   return $(`#${id}`).value.trim();
 }
@@ -2203,6 +2279,7 @@ function collect(){
     updatedAt:new Date().toISOString()
   };
 }
+
 function chooseRole(id){
   const role=getRole(id);
 
@@ -2225,45 +2302,61 @@ function chooseRole(id){
 
 function validate(n){
   let message='';
+  let focusTarget=null;
 
   if(n===1&&!selected){
     message='Select a position to continue.';
+    focusTarget=$('.role-choice');
   }
 
   if(n===2){
     const required=['discordName','discordDisplayName','country'];
-
-    if(required.some(id=>!value(id))){
+    const firstMissing=required.find(id=>!value(id));
+    if(firstMissing){
       message='Complete all required profile fields.';
+      focusTarget=$(`#${firstMissing}`);
     }
   }
 
   if(n===3){
-    const missingChoice=[0,1,2].some(i=>!$(`input[name="choice${i}"]:checked`));
-    const missingDescriptive=[3,4].some(i=>!$(`#answer${i}`)?.value.trim());
+    const missingChoiceIndex=[0,1,2].find(i=>!$(`input[name="choice${i}"]:checked`));
+    const missingDescriptiveIndex=[3,4].find(i=>!$(`#answer${i}`)?.value.trim());
 
-    if(missingChoice){
+    if(missingChoiceIndex!==undefined){
       message='Choose an option for all three situational judgement questions.';
-    }else if(missingDescriptive){
+      focusTarget=$(`input[name="choice${missingChoiceIndex}"]`);
+    }else if(missingDescriptiveIndex!==undefined){
       message='Complete both descriptive responses before continuing.';
+      focusTarget=$(`#answer${missingDescriptiveIndex}`);
     }else if(value('portfolio')){
       try{
         const url=new URL(value('portfolio'));
-        if(!['http:','https:'].includes(url.protocol))message='Portfolio links must use HTTP or HTTPS.';
-      }catch{message='Enter a valid portfolio URL.';}
+        if(!['http:','https:'].includes(url.protocol)){
+          message='Portfolio links must use HTTP or HTTPS.';
+          focusTarget=$('#portfolio');
+        }
+      }catch{
+        message='Enter a valid portfolio URL.';
+        focusTarget=$('#portfolio');
+      }
     }
   }
 
   if(n===4){
-    if(!$('#agreeConduct').checked||
-       !$('#agreeAuthority').checked||
-       !$('#agreeAccountability').checked){
+    const checks=['agreeConduct','agreeAuthority','agreeAccountability'];
+    const unchecked=checks.find(id=>!$(`#${id}`).checked);
+    if(unchecked){
       message='Confirm all three agreements before exporting.';
+      focusTarget=$(`#${unchecked}`);
     }
   }
 
   if(message){
     notify(message);
+    if(focusTarget){
+      focusTarget.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>focusTarget.focus({preventScroll:true}),150);
+    }
     return false;
   }
 
@@ -2307,8 +2400,6 @@ function goStep(target){
 
   scheduleAutosave();
 
-  // Keep each new stage anchored at its heading instead of retaining the
-  // previous stage's scroll position inside the application overlay.
   requestAnimationFrame(()=>{
     const activeStage=document.querySelector(`[data-stage="${step}"]`);
     const heading=activeStage?.querySelector('h3, h4, input, textarea');
@@ -2434,7 +2525,6 @@ function loadDraft(id){
   }
 
   currentDraftId=id;
-
   selected=role.id;
 
   renderChoices();
@@ -2452,7 +2542,6 @@ function loadDraft(id){
     $(`#${id}`).value=val||'';
   });
 
-
   $('#agreeConduct').checked=false;
   $('#agreeAuthority').checked=false;
   $('#agreeAccountability').checked=false;
@@ -2460,6 +2549,7 @@ function loadDraft(id){
   renderReview();
   goStep(1);
 
+  openApplication();
   $('#apply').scrollIntoView({behavior:'smooth'});
 
   notify('Draft loaded.');
@@ -2515,9 +2605,9 @@ function updateDraftUI(){
       </div>
 
       <div class="draft-actions">
-        <button class="btn small" data-load="${esc(d.draftId)}">Open</button>
-        <button class="btn small" data-export="${esc(d.draftId)}">Export</button>
-        <button class="btn small danger" data-delete="${esc(d.draftId)}">
+        <button type="button" class="btn small" data-load="${esc(d.draftId)}">Open</button>
+        <button type="button" class="btn small" data-export="${esc(d.draftId)}">Export</button>
+        <button type="button" class="btn small danger" data-delete="${esc(d.draftId)}">
           ${pendingDeleteId===d.draftId?'Confirm?':'Delete'}
         </button>
       </div>
@@ -2659,9 +2749,12 @@ $('#applicationForm').addEventListener('submit',e=>{
 });
 
 $('#myDraftsBtn').addEventListener('click',()=>{
-  $('#draftPanel').scrollIntoView({
-    behavior:'smooth',
-    block:'center'
+  openApplication();
+  requestAnimationFrame(()=>{
+    $('#draftPanel').scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
   });
 });
 
