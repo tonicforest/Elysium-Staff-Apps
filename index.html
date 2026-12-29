@@ -1259,8 +1259,8 @@ textarea{min-height:118px;resize:vertical}
 </div>
 
 <div class="stats reveal" style="--d:260ms">
-<div class="stat"><b>6</b><span>Defined positions</span></div>
-<div class="stat"><b>6</b><span>Recruitable roles</span></div>
+<div class="stat"><b id="statTotalRoles">6</b><span>Defined positions</span></div>
+<div class="stat"><b id="statOpenRoles">5</b><span>Recruitable roles</span></div>
 <div class="stat"><b>1</b><span>Shared standard</span></div>
 </div>
 </div>
@@ -1279,8 +1279,9 @@ textarea{min-height:118px;resize:vertical}
 </div>
 
 <div class="filters reveal">
-<button type="button" class="chip active" data-filter="all">All positions · 6</button>
-<button type="button" class="chip" data-filter="open">Open recruitment · 6</button>
+<button type="button" class="chip active" data-filter="all" id="filterAll">All positions · 6</button>
+<button type="button" class="chip" data-filter="open" id="filterOpen">Open recruitment · 5</button>
+<button type="button" class="chip" data-filter="closed" id="filterClosed">Internal only · 1</button>
 </div>
 
 <div class="swipe-hint" aria-hidden="true">Swipe to browse roles →</div>
@@ -1399,7 +1400,7 @@ textarea{min-height:118px;resize:vertical}
 
 <div class="form-stage" data-stage="1">
 <h3>Choose your position</h3>
-<p class="hint">Select one of the six positions currently open for recruitment.</p>
+<p class="hint">Select one of the five positions currently open for recruitment.</p>
 <div class="role-choice-grid" id="roleChoices"></div>
 </div>
 
@@ -1557,13 +1558,12 @@ This standalone page cannot deliver applications to Elysium by itself. Use Save 
 ========================================= */
 
 const ROLES = [
-
 {
 id:'archivists',
 name:'Archivists',
 dept:'Senior Moderation',
 authority:'Highest staff position',
-status:'open',
+status:'closed',
 accent:'#9a80d5',
 icon:'◈',
 summary:'Senior moderators who supervise the moderation team, review escalations and handle situations requiring expanded moderation authority.',
@@ -1791,6 +1791,8 @@ descriptive:[
    STATE & HELPERS
 ========================================= */
 
+const SUBMISSION_ENDPOINT = 'elysium-staff-apps.namaami-mishra-11.workers.dev';
+
 const STORAGE='elysium_staff_portal_drafts_v3';
 
 let step=1;
@@ -1836,6 +1838,18 @@ function getRole(id){
 function safeDate(date){
   const d=new Date(date);
   return Number.isNaN(d.getTime())?'Unknown date':d.toLocaleString();
+}
+
+function syncRoleCounts(){
+  const total=ROLES.length;
+  const open=ROLES.filter(r=>r.status==='open').length;
+  const closed=ROLES.filter(r=>r.status==='closed').length;
+
+  $('#statTotalRoles').textContent=total;
+  $('#statOpenRoles').textContent=open;
+  $('#filterAll').textContent=`All positions · ${total}`;
+  $('#filterOpen').textContent=`Open recruitment · ${open}`;
+  $('#filterClosed').textContent=`Internal only · ${closed}`;
 }
 
 /* =========================================
@@ -2147,8 +2161,13 @@ function renderConduct(){
 ========================================= */
 
 function renderChoices(){
-  $('#roleChoices').innerHTML=ROLES
-    .filter(r=>r.status==='open')
+  const openRoles=ROLES.filter(r=>r.status==='open');
+
+  if(selected&&!openRoles.some(r=>r.id===selected)){
+    selected=null;
+  }
+
+  $('#roleChoices').innerHTML=openRoles
     .map(r=>`
       <button type="button" class="role-choice" data-choice="${r.id}">
         <strong>${esc(r.name)}</strong>
@@ -2176,7 +2195,7 @@ function updateChoiceSelection(){
 
 function renderQuestions(restoreAnswers=[]){
   const role=getRole(selected);
-  if(!role)return;
+  if(!role||role.status!=='open')return;
 
   const set=QUESTIONS[selected];
   $('#scenarioHeading').textContent=`${role.name} · Department scenarios`;
@@ -2247,6 +2266,21 @@ function value(id){
 function collect(){
   const role=getRole(selected);
   const set=QUESTIONS[selected];
+  if(!role||!set){
+    return{
+      roleId:'',
+      roleName:'',
+      department:'',
+      discordName:value('discordName'),
+      discordDisplayName:value('discordDisplayName'),
+      country:value('country'),
+      experience:value('experience'),
+      answers:[],
+      portfolio:value('portfolio'),
+      updatedAt:new Date().toISOString()
+    };
+  }
+
   const answers=[
     ...set.choice.map((item,i)=>{
       const chosen=$(`input[name="choice${i}"]:checked`);
@@ -2268,8 +2302,8 @@ function collect(){
 
   return{
     roleId:selected,
-    roleName:role?.name||'',
-    department:role?.dept||'',
+    roleName:role.name,
+    department:role.dept,
     discordName:value('discordName'),
     discordDisplayName:value('discordDisplayName'),
     country:value('country'),
@@ -2476,6 +2510,9 @@ function saveDrafts(data){
 
 function persistCurrent(){
   if(!selected)return false;
+
+  const role=getRole(selected);
+  if(!role||role.status!=='open')return false;
 
   const data=collect();
 
@@ -2726,15 +2763,50 @@ async function downloadOrCopy(data){
   notify('Markdown application downloaded.');
 }
 
-function exportCurrent(){
-  if(!validate(4))return;
+async function submitApplication() {
+  if (!validate(4)) return;
 
-  const data=collect();
+  const btn = $('#exportBtn');
+  const data = collect();
+  data.refId = makeRef();
+  data.submittedAt = new Date().toISOString();
+  data.agreements = {
+    conduct: $('#agreeConduct').checked,
+    authority: $('#agreeAuthority').checked,
+    accountability: $('#agreeAccountability').checked,
+  };
 
-  data.refId=makeRef();
-  data.exportedAt=new Date().toISOString();
+  if (!SUBMISSION_ENDPOINT || SUBMISSION_ENDPOINT.includes('YOUR-WORKER-SUBDOMAIN')) {
+    await downloadOrCopy(data);
+    notify('Endpoint not configured yet — copied/downloaded Markdown dossier instead.');
+    return;
+  }
 
-  downloadOrCopy(data);
+  btn.disabled = true;
+  const originalText = btn.textContent;
+  btn.textContent = 'Submitting…';
+
+  try {
+    const res = await fetch(SUBMISSION_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok || !result.ok) {
+      throw new Error(result.error || 'Submission failed');
+    }
+
+    notify(`Submitted (${result.refId}). Admins have received your dossier.`);
+  } catch (err) {
+    console.error('Application submission error:', err);
+    await downloadOrCopy(data);
+    notify('Could not reach review channel — dossier copied/downloaded as backup.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
 }
 
 /* =========================================
@@ -2781,6 +2853,7 @@ profileFields.forEach(id=>{
    INITIALISATION
 ========================================= */
 
+syncRoleCounts();
 renderRoles();
 renderConduct();
 renderChoices();
