@@ -2763,22 +2763,25 @@ async function downloadOrCopy(data){
   notify('Markdown application downloaded.');
 }
 
+
 async function submitApplication() {
   if (!validate(4)) return;
 
   const btn = $('#exportBtn');
   const data = collect();
+
   data.refId = makeRef();
   data.submittedAt = new Date().toISOString();
+
   data.agreements = {
     conduct: $('#agreeConduct').checked,
     authority: $('#agreeAuthority').checked,
     accountability: $('#agreeAccountability').checked,
   };
 
-  if (!SUBMISSION_ENDPOINT || SUBMISSION_ENDPOINT.includes('YOUR-WORKER-SUBDOMAIN')) {
+  if (!SUBMISSION_ENDPOINT) {
     await downloadOrCopy(data);
-    notify('Endpoint not configured yet — copied/downloaded Markdown dossier instead.');
+    notify('Submission endpoint is not configured. Backup created.');
     return;
   }
 
@@ -2789,25 +2792,52 @@ async function submitApplication() {
   try {
     const res = await fetch(SUBMISSION_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      headers: {
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify(data),
     });
 
-    const result = await res.json().catch(() => ({}));
-    if (!res.ok || !result.ok) {
-      throw new Error(result.error || 'Submission failed');
+    const responseText = await res.text();
+
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error(
+        `Worker returned an invalid response (HTTP ${res.status}). ` +
+        responseText.slice(0, 300)
+      );
     }
 
-    notify(`Submitted (${result.refId}). Admins have received your dossier.`);
+    if (!res.ok || !result.ok) {
+      throw new Error(
+        result.error
+          ? `${result.error}${result.details ? ': ' + result.details : ''}`
+          : `Submission failed (HTTP ${res.status})`
+      );
+    }
+
+    notify(`Application submitted successfully · ${result.refId}`);
+
+    console.info('ELYSIUM application submitted:', result);
+
   } catch (err) {
-    console.error('Application submission error:', err);
+    console.error('ELYSIUM submission failure:', err);
+
     await downloadOrCopy(data);
-    notify('Could not reach review channel — dossier copied/downloaded as backup.');
+
+    notify(
+      `Submission failed: ${err.message.slice(0, 110)}. Backup created.`
+    );
+
   } finally {
     btn.disabled = false;
     btn.textContent = originalText;
   }
 }
+
 
 /* =========================================
    EVENTS
