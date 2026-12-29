@@ -2763,6 +2763,7 @@ async function downloadOrCopy(data){
   notify('Markdown application downloaded.');
 }
 
+
 async function submitApplication() {
   if (!validate(4)) return;
 
@@ -2777,6 +2778,7 @@ async function submitApplication() {
 
   data.refId = makeRef();
   data.submittedAt = new Date().toISOString();
+
   data.agreements = {
     conduct: $('#agreeConduct').checked,
     authority: $('#agreeAuthority').checked,
@@ -2787,32 +2789,48 @@ async function submitApplication() {
   button.textContent = 'Submitting…';
 
   try {
+    const payload = new URLSearchParams();
+    payload.set('payload', JSON.stringify(data));
+
     const response = await fetch(SUBMISSION_ENDPOINT, {
       method: 'POST',
       headers: {
-        'Content-Type': 'text/plain;charset=UTF-8'
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
       },
-      body: JSON.stringify(data),
+      body: payload.toString(),
       redirect: 'follow'
     });
 
     const result = await response.json();
 
     if (!response.ok || !result || result.ok !== true) {
-      throw new Error(result?.error || 'The submission service did not accept the application.');
+      throw new Error(
+        result?.error || 'The submission service did not accept the application.'
+      );
     }
 
     if (result.discordDelivered === false) {
-      notify(`Saved to the application register · ${result.refId || data.refId}. Discord notification needs staff attention.`);
+      notify(
+        `Saved to the application register · ${result.refId || data.refId}. Discord notification needs staff attention.`
+      );
     } else {
-      notify(`Application submitted successfully · ${result.refId || data.refId}`);
+      notify(
+        `Application submitted successfully · ${result.refId || data.refId}`
+      );
     }
+
     button.textContent = 'Submitted';
+
   } catch (error) {
     console.error('Elysium application submission failed:', error);
-    notify('Submission could not be confirmed. Your answers are still here; use Save draft and contact the staff team.');
+
+    notify(
+      'Submission could not be confirmed. Your answers are still here; use Save draft and contact the staff team.'
+    );
+
   } finally {
     button.disabled = false;
+
     if (button.textContent !== 'Submitted') {
       button.textContent = originalText;
     }
