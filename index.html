@@ -1373,7 +1373,7 @@ textarea{min-height:118px;resize:vertical}
 <div class="eyebrow">Official recruitment portal</div>
 <h2 id="applyHeading">Staff Application</h2>
 <div class="ornament"></div>
-<p>Complete the four stages carefully. Your progress is saved as a private draft in this browser until you export it or connect a real submission backend.</p>
+<p>Complete the four stages carefully. Your progress is saved as a private draft in this browser. Submit your completed application directly to the Elysium review queue.</p>
 </div>
 
 <div class="form-shell reveal">
@@ -1476,7 +1476,7 @@ textarea{min-height:118px;resize:vertical}
 
 <div class="notice">
 <strong>Submission status:</strong>
-This standalone page cannot deliver applications to Elysium by itself. Use Save draft or Export for Discord until a secure submission backend is configured.
+Your completed application will be recorded in the Elysium application register and forwarded to the staff review channel.
 </div>
 </div>
 
@@ -1489,7 +1489,7 @@ This standalone page cannot deliver applications to Elysium by itself. Use Save 
 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
 <button type="button" class="btn" id="saveDraftBtn">Save draft</button>
 <button type="button" class="btn primary" id="nextBtn">Next step →</button>
-<button type="submit" class="btn primary hidden" id="exportBtn">Export for Discord</button>
+<button type="submit" class="btn primary hidden" id="exportBtn">Submit application</button>
 </div>
 
 </div>
@@ -1791,8 +1791,7 @@ descriptive:[
    STATE & HELPERS
 ========================================= */
 
-const SUBMISSION_ENDPOINT =
-  'https://elysium-discord-relay.YOUR-SUBDOMAIN.workers.dev';
+const SUBMISSION_ENDPOINT = 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
 
 const STORAGE='elysium_staff_portal_drafts_v3';
 
@@ -2764,81 +2763,61 @@ async function downloadOrCopy(data){
   notify('Markdown application downloaded.');
 }
 
-
 async function submitApplication() {
   if (!validate(4)) return;
 
-  const btn = $('#exportBtn');
+  if (!SUBMISSION_ENDPOINT.startsWith('https://script.google.com/macros/s/')) {
+    notify('Submission service is not configured yet. Your application has not been sent.');
+    return;
+  }
+
+  const button = $('#exportBtn');
+  const originalText = button.textContent;
   const data = collect();
 
   data.refId = makeRef();
   data.submittedAt = new Date().toISOString();
-
   data.agreements = {
     conduct: $('#agreeConduct').checked,
     authority: $('#agreeAuthority').checked,
-    accountability: $('#agreeAccountability').checked,
+    accountability: $('#agreeAccountability').checked
   };
 
-  if (!SUBMISSION_ENDPOINT) {
-    await downloadOrCopy(data);
-    notify('Submission endpoint is not configured. Backup created.');
-    return;
-  }
-
-  btn.disabled = true;
-  const originalText = btn.textContent;
-  btn.textContent = 'Submitting…';
+  button.disabled = true;
+  button.textContent = 'Submitting…';
 
   try {
-    const res = await fetch(SUBMISSION_ENDPOINT, {
+    const response = await fetch(SUBMISSION_ENDPOINT, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'text/plain;charset=UTF-8'
       },
       body: JSON.stringify(data),
+      redirect: 'follow'
     });
 
-    const responseText = await res.text();
+    const result = await response.json();
 
-    let result;
-
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      throw new Error(
-        `Worker returned an invalid response (HTTP ${res.status}). ` +
-        responseText.slice(0, 300)
-      );
+    if (!response.ok || !result || result.ok !== true) {
+      throw new Error(result?.error || 'The submission service did not accept the application.');
     }
 
-    if (!res.ok || !result.ok) {
-      throw new Error(
-        result.error
-          ? `${result.error}${result.details ? ': ' + result.details : ''}`
-          : `Submission failed (HTTP ${res.status})`
-      );
+    if (result.discordDelivered === false) {
+      notify(`Saved to the application register · ${result.refId || data.refId}. Discord notification needs staff attention.`);
+    } else {
+      notify(`Application submitted successfully · ${result.refId || data.refId}`);
     }
-
-    notify(`Application submitted successfully · ${result.refId}`);
-
-    console.info('ELYSIUM application submitted:', result);
-
-  } catch (err) {
-    console.error('ELYSIUM submission failure:', err);
-
-    await downloadOrCopy(data);
-
-    notify(
-      `Submission failed: ${err.message.slice(0, 110)}. Backup created.`
-    );
-
+    button.textContent = 'Submitted';
+  } catch (error) {
+    console.error('Elysium application submission failed:', error);
+    notify('Submission could not be confirmed. Your answers are still here; use Save draft and contact the staff team.');
   } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
+    button.disabled = false;
+    if (button.textContent !== 'Submitted') {
+      button.textContent = originalText;
+    }
   }
 }
-
 
 /* =========================================
    EVENTS
