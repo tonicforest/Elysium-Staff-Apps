@@ -1791,7 +1791,7 @@ descriptive:[
    STATE & HELPERS
 ========================================= */
 
-const SUBMISSION_ENDPOINT = 'elysium-staff-apps.namaami-mishra-11.workers.dev';
+const SUBMISSION_ENDPOINT = 'https://elysium-staff-apps.namaami-mishra-11.workers.dev';
 
 const STORAGE='elysium_staff_portal_drafts_v3';
 
@@ -2817,7 +2817,7 @@ $('#saveDraftBtn').addEventListener('click',saveCurrent);
 
 $('#applicationForm').addEventListener('submit',e=>{
   e.preventDefault();
-  exportCurrent();
+  submitApplication();
 });
 
 $('#myDraftsBtn').addEventListener('click',()=>{
