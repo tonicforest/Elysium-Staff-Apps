@@ -3,37 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090d">
+<meta name="theme-color" content="#7a6850">
 <meta name="description" content="Elysium staff hierarchy, responsibilities, permissions and recruitment portal.">
 <title>ELYSIUM</title>
 
 <link rel="icon" type="webp" href="./assets/elysium-server-icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#08080c;
-  --surface:#101018;
-  --panel:#15151f;
-  --line:rgba(255,255,255,.075);
-  --gold:#d4af37;
-  --gold2:#f2d685;
-  --text:#f5f1e8;
-  --muted:#c8c0b2;
-  --red:#c85a68;
-  --violet:#9a80d5;
-  --rose:#d56b91;
-  --blue:#82a8c4;
-  --cyan:#7cb9c4;
-  --amber:#d3a05f;
-  --lav:#aa91d2;
-  --radius:18px;
+  color-scheme:light;
+  --bg:#7a6850;           /* Deep Bark-Cream Base */
+  --surface:#a89578;      /* Toned Warm Oat Card Surface (not chalky/bright) */
+  --panel:#63523d;        /* Dark Bark Panel */
+  --line:rgba(28,15,8,.46);
+  --gold:#2f4a3f;         /* Deep Forest Sage (Active buttons & accents) */
+  --gold2:#1f332b;        /* Darker Pine Sage (Hover & active states) */
+  --brass:#26150c;        /* Dark Bark Brown */
+  --text:#180d07;         /* Deep Bark Espresso Ink */
+  --muted:#362418;        /* Dark Bark Stone */
+  --red:#8c3434;
+  --violet:#51426b;
+  --rose:#823a4f;
+  --blue:#355061;
+  --cyan:#2c5658;
+  --amber:#7a4f21;
+  --lav:#54476e;
+  --radius:16px;
   --spring:cubic-bezier(.22,1,.36,1);
-  --shadow:0 20px 55px -18px rgba(0,0,0,.85);
-  --dock-shadow:0 15px 38px -12px rgba(0,0,0,.8);
+  --shadow:0 18px 42px -18px rgba(31,27,22,.24);
+  --dock-shadow:0 12px 30px -12px rgba(31,27,22,.26);
 }
 
 *{box-sizing:border-box}
@@ -47,11 +48,7 @@ html{
 
 body{
   margin:0;
-  background:
-    radial-gradient(900px 520px at 50% -8%,rgba(212,175,55,.11),transparent 62%),
-    radial-gradient(700px 460px at 85% 18%,rgba(154,128,213,.045),transparent 65%),
-    radial-gradient(700px 460px at 12% 45%,rgba(124,185,196,.035),transparent 65%),
-    var(--bg);
+  background:var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,sans-serif;
   line-height:1.62;
@@ -67,57 +64,50 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,
 select:focus-visible,textarea:focus-visible{
-  outline:2px solid var(--gold2);
+  outline:2px solid var(--gold);
   outline-offset:4px;
 }
 
 .hidden{display:none!important}
-.display{font-family:Cinzel,serif}
+.display{font-family:"Bodoni Moda",serif}
 .muted{color:var(--muted)}
-.gold{color:var(--gold2)}
+.gold{color:var(--gold)}
 
 .wrap{
   width:min(1160px,calc(100% - 40px));
   margin:auto;
 }
 
-/* Grain */
-
+/* Subtle paper grain */
 .grain-overlay{
   position:fixed;
   inset:0;
   z-index:90;
   pointer-events:none;
-  opacity:.028;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Typography */
-
 .eyebrow{
   display:inline-flex;
   align-items:center;
-  gap:9px;
+  gap:10px;
   font-size:.68rem;
-  letter-spacing:.21em;
+  letter-spacing:.2em;
   text-transform:uppercase;
-  color:var(--gold2);
+  color:var(--brass);
   font-weight:700;
 }
 
 .eyebrow:before,.eyebrow:after{
   content:"";
-  width:18px;
+  width:20px;
   height:1px;
-  background:linear-gradient(90deg,transparent,rgba(242,214,133,.6));
-}
-
-.eyebrow:after{
-  background:linear-gradient(90deg,rgba(242,214,133,.6),transparent);
+  background:rgba(59,38,24,.5);
 }
 
 /* Floating navigation */
-
 .dock-wrap{
   position:fixed;
   top:18px;
@@ -133,14 +123,11 @@ select:focus-visible,textarea:focus-visible{
   gap:5px;
   padding:6px;
   border-radius:999px;
-  background:rgba(15,15,22,.84);
-  backdrop-filter:blur(24px) saturate(160%);
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
-  border:1px solid rgba(255,255,255,.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.12),
-    inset 0 -1px 0 rgba(0,0,0,.35),
-    var(--dock-shadow);
+  background:rgba(56,37,24,.94);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);
+  box-shadow:var(--dock-shadow);
 }
 
 .dock-nav{
@@ -157,10 +144,8 @@ select:focus-visible,textarea:focus-visible{
   height:100%;
   width:0;
   border-radius:999px;
-  background:linear-gradient(135deg,#f6df98,#d9b141 55%,#c29224);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.55),
-    0 6px 18px -4px rgba(212,175,55,.4);
+  background:var(--gold);
+  box-shadow:0 4px 12px -4px rgba(47,74,63,.45);
   transition:transform .42s var(--spring),width .42s var(--spring),opacity .2s;
   pointer-events:none;
   z-index:0;
@@ -177,14 +162,14 @@ select:focus-visible,textarea:focus-visible{
   border-radius:999px;
   font-size:.79rem;
   font-weight:500;
-  color:rgba(245,241,232,.7);
+  color:#d8cbb6;
   white-space:nowrap;
   transition:color .2s,transform .2s;
   user-select:none;
 }
 
-.dock-link:hover{color:#fff}
-.dock-link.active{color:#12100a;font-weight:650}
+.dock-link:hover{color:#f4ede0}
+.dock-link.active{color:#e7dfd0;font-weight:600}
 .dock-link:active{transform:scale(.96)}
 
 .dock-link svg{
@@ -201,7 +186,7 @@ select:focus-visible,textarea:focus-visible{
 .dock-sep{
   width:1px;
   height:20px;
-  background:rgba(255,255,255,.15);
+  background:var(--line);
   margin:0 5px;
 }
 
@@ -209,8 +194,8 @@ select:focus-visible,textarea:focus-visible{
   display:flex;
   align-items:center;
   gap:7px;
-  border:1px solid rgba(255,255,255,.09);
-  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+  background:var(--panel);
   color:var(--text);
   border-radius:999px;
   padding:8px 13px;
@@ -220,8 +205,8 @@ select:focus-visible,textarea:focus-visible{
 }
 
 .dock-drafts:hover{
-  background:rgba(212,175,55,.12);
-  border-color:rgba(212,175,55,.38);
+  background:rgba(47,74,63,.14);
+  border-color:rgba(47,74,63,.42);
   color:var(--gold2);
 }
 
@@ -232,74 +217,74 @@ select:focus-visible,textarea:focus-visible{
   height:19px;
   padding:0 5px;
   border-radius:99px;
-  background:rgba(212,175,55,.2);
+  background:rgba(47,74,63,.18);
   color:var(--gold2);
   font-size:.67rem;
-  border:1px solid rgba(212,175,55,.25);
+  font-weight:700;
 }
 
 /* Buttons */
-
 .btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:8px;
-  border:1px solid rgba(255,255,255,.1);
-  background:linear-gradient(180deg,#1b1a23,#121219);
+  border:1px solid var(--line);
+  background:var(--surface);
   color:var(--text);
-  border-radius:11px;
-  padding:11px 18px;
+  border-radius:10px;
+  padding:11px 19px;
   font-size:.83rem;
   font-weight:600;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 20px -8px rgba(0,0,0,.6);
+  box-shadow:0 4px 12px -6px rgba(31,27,22,.16);
   transition:transform .2s var(--spring),border-color .2s,box-shadow .2s,background .2s;
 }
 
 .btn:hover{
-  border-color:rgba(242,214,133,.45);
+  border-color:rgba(47,74,63,.5);
   transform:translateY(-2px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 28px -10px rgba(0,0,0,.75);
+  box-shadow:0 10px 20px -10px rgba(31,27,22,.22);
 }
 
 .btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
 .btn.primary{
-  background:linear-gradient(135deg,#f6df98,#d4af37 58%,#aa8120);
-  color:#12100a;
-  border-color:rgba(255,243,205,.45);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px -8px rgba(212,175,55,.35);
+  background:var(--gold);
+  color:#e7dfd0;
+  border-color:var(--gold2);
+  box-shadow:0 8px 20px -8px rgba(47,74,63,.5);
 }
 
 .btn.primary:hover{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 36px -8px rgba(212,175,55,.5);
+  background:var(--gold2);
+  box-shadow:0 12px 24px -8px rgba(31,51,43,.55);
 }
 
 .btn.ghost{
-  background:rgba(255,255,255,.025);
+  background:transparent;
   box-shadow:none;
 }
 
-.btn.ghost:hover{background:rgba(255,255,255,.06)}
-.btn.small{padding:7px 12px;font-size:.73rem;border-radius:9px}
-.btn.danger{color:#e68e94;border-color:rgba(200,90,104,.25)}
-.btn.danger:hover{background:rgba(200,90,104,.1);border-color:rgba(200,90,104,.55)}
+.btn.ghost:hover{background:var(--panel)}
+.btn.small{padding:7px 12px;font-size:.73rem;border-radius:8px}
+.btn.danger{color:var(--red);border-color:rgba(140,52,52,.3)}
+.btn.danger:hover{background:rgba(140,52,52,.1);border-color:var(--red)}
 
 /* Hero */
-
 .hero{
   position:relative;
   overflow:hidden;
   text-align:center;
-  padding:155px 0 88px;
+  padding:155px 0 92px;
+  background:linear-gradient(180deg,#6e5b43 0%,var(--bg) 100%);
   border-bottom:1px solid var(--line);
 }
 
 .hero:before,.hero:after{
   content:"";
   position:absolute;
-  border:1px solid rgba(212,175,55,.1);
+  border:1px solid rgba(59,38,24,.28);
   border-radius:50%;
   width:640px;
   height:640px;
@@ -313,32 +298,20 @@ select:focus-visible,textarea:focus-visible{
   width:840px;
   height:840px;
   top:-535px;
-  border-color:rgba(255,255,255,.04);
+  border-color:rgba(47,74,63,.14);
 }
 
-.hero-glow{
-  position:absolute;
-  width:520px;
-  height:260px;
-  left:50%;
-  top:90px;
-  transform:translateX(-50%);
-  background:radial-gradient(ellipse,rgba(212,175,55,.15),transparent 70%);
-  filter:blur(42px);
-  pointer-events:none;
-}
-
+.hero-glow{display:none}
 .hero .wrap{position:relative;z-index:1}
 
 .hero h1{
-  font:700 clamp(3.4rem,8.5vw,6.8rem)/1.06 Cinzel,serif;
+  font:600 clamp(3.4rem,8.5vw,6.8rem)/1.06 "Bodoni Moda",serif;
   letter-spacing:.14em;
   margin:22px 0 12px;
-  background:linear-gradient(125deg,#fff8e6,#f2d685 45%,#b58b29);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 12px 32px rgba(212,175,55,.14));
+  color:var(--text);
+  background:none;
+  -webkit-text-fill-color:initial;
+  filter:none;
 }
 
 .hero-actions{
@@ -361,8 +334,8 @@ select:focus-visible,textarea:focus-visible{
 
 .stat b{
   display:block;
-  font:600 1.9rem Cinzel,serif;
-  color:var(--gold2);
+  font:600 1.9rem "Bodoni Moda",serif;
+  color:var(--gold);
 }
 
 .stat span{
@@ -376,13 +349,11 @@ select:focus-visible,textarea:focus-visible{
   width:78px;
   height:78px;
   object-fit:cover;
-  border-radius:22px;
+  border-radius:20px;
   display:block;
   margin:0 auto 20px;
-  border:1px solid rgba(212,175,55,.28);
-  box-shadow:
-    0 0 28px rgba(212,175,55,.12),
-    0 12px 35px rgba(0,0,0,.3);
+  border:1px solid rgba(59,38,24,.42);
+  box-shadow:0 12px 28px -10px rgba(31,27,22,.24);
 }
 
 .founder-signature{
@@ -395,7 +366,7 @@ select:focus-visible,textarea:focus-visible{
 .founder-caption{
   font-size:9px;
   letter-spacing:3px;
-  color:rgba(225,190,195,.55);
+  color:var(--muted);
   margin-bottom:7px;
 }
 
@@ -406,15 +377,14 @@ select:focus-visible,textarea:focus-visible{
 }
 
 .founder-name > span:first-child{
-  font-family:"Cormorant Garamond",Cinzel,serif;
-  font-size:27px;
-  font-weight:600;
-  letter-spacing:5px;
-  color:#f0dadd;
+  font-family:"Bodoni Moda",serif;
+  font-size:29px;
+  font-weight:500;
+  letter-spacing:1px;
+  color:var(--brass);
 }
 
 /* Sections */
-
 section{padding:88px 0;position:relative}
 
 .section-head{
@@ -424,18 +394,18 @@ section{padding:88px 0;position:relative}
 }
 
 .section-head h2{
-  font:600 clamp(1.8rem,4vw,2.65rem) Cinzel,serif;
+  font:600 clamp(1.8rem,4vw,2.65rem) "Bodoni Moda",serif;
   margin:10px 0 4px;
-  color:#faf6ed;
+  color:var(--text);
 }
 
 .section-head p{color:var(--muted);font-size:.9rem;margin:0}
 
 .ornament{
   height:1px;
-  width:140px;
+  width:130px;
   margin:18px auto;
-  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background:rgba(59,38,24,.48);
   position:relative;
 }
 
@@ -444,15 +414,14 @@ section{padding:88px 0;position:relative}
   position:absolute;
   left:50%;
   top:50%;
-  width:5px;
-  height:5px;
+  width:6px;
+  height:6px;
   transform:translate(-50%,-50%) rotate(45deg);
-  background:var(--gold2);
-  box-shadow:0 0 10px rgba(242,214,133,.7);
+  background:var(--bg);
+  border:1px solid var(--brass);
 }
 
 /* Filters */
-
 .filters{
   display:flex;
   justify-content:center;
@@ -462,24 +431,24 @@ section{padding:88px 0;position:relative}
 }
 
 .chip{
-  border:1px solid rgba(255,255,255,.08);
-  background:#101018;
+  border:1px solid var(--line);
+  background:var(--surface);
   color:var(--muted);
   border-radius:999px;
   padding:9px 16px;
   font-size:.75rem;
+  font-weight:500;
   transition:all .22s var(--spring);
 }
 
-.chip:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.chip:hover{color:var(--text);border-color:rgba(47,74,63,.45)}
 .chip.active{
-  color:var(--gold2);
-  border-color:rgba(212,175,55,.45);
-  background:rgba(212,175,55,.12);
+  color:#e7dfd0;
+  border-color:var(--gold);
+  background:var(--gold);
 }
 
 /* Role cards */
-
 .role-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -498,15 +467,13 @@ section{padding:88px 0;position:relative}
 
 .role-card{
   --accent:var(--gold);
-  --mx:50%;
-  --my:50%;
   position:relative;
   text-align:left;
   padding:25px 24px 23px;
-  border:1px solid rgba(255,255,255,.065);
+  border:1.5px solid rgba(29,16,9,.52);
   border-radius:var(--radius);
-  background:linear-gradient(160deg,#171720,#0d0d13);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -16px rgba(0,0,0,.78);
+  background:linear-gradient(180deg,#b2a084 0%,#9a876b 100%);
+  box-shadow:0 14px 32px -10px rgba(18,10,4,.48),inset 0 1px 0 rgba(235,222,198,.18);
   min-height:242px;
   display:flex;
   flex-direction:column;
@@ -521,30 +488,18 @@ section{padding:88px 0;position:relative}
   left:0;
   top:0;
   bottom:0;
-  width:3px;
+  width:4px;
   background:var(--accent);
-  opacity:.8;
-}
-
-.role-card:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(360px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent),transparent 85%),transparent 65%);
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .25s;
+  opacity:.85;
 }
 
 .role-card:hover{
   transform:translateY(-4px);
-  border-color:color-mix(in srgb,var(--accent),transparent 52%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -18px rgba(0,0,0,.9);
+  border-color:color-mix(in srgb,var(--accent),transparent 42%);
+  box-shadow:0 22px 42px -12px rgba(18,10,4,.58),inset 0 1px 0 rgba(242,230,208,.26);
 }
 
-.role-card:hover:after{opacity:1}
 .role-card:active{transform:scale(.985)}
-
 .role-card>*{position:relative;z-index:1}
 
 .role-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -554,40 +509,42 @@ section{padding:88px 0;position:relative}
   height:42px;
   display:grid;
   place-items:center;
-  border-radius:13px;
-  background:color-mix(in srgb,var(--accent),transparent 87%);
-  border:1px solid color-mix(in srgb,var(--accent),transparent 72%);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--accent),transparent 86%);
+  border:1px solid color-mix(in srgb,var(--accent),transparent 68%);
   color:var(--accent);
   font-size:1.12rem;
+  transition:transform .3s var(--spring);
 }
+
+.role-card:hover .role-icon{transform:translateY(-2px) rotate(-3deg)}
 
 .status{
   font-size:.62rem;
   text-transform:uppercase;
   letter-spacing:.1em;
-  font-weight:600;
-  color:#9fd0aa;
-  border:1px solid rgba(108,170,123,.38);
-  background:rgba(108,170,123,.1);
-  padding:5px 9px;
+  font-weight:700;
+  color:#233b30;
+  border:1px solid rgba(35,59,48,.32);
+  background:rgba(47,74,63,.14);
+  padding:5px 10px;
   border-radius:999px;
 }
 
 .status.closed{
-  color:#dca7a9;
-  border-color:rgba(200,90,104,.4);
-  background:rgba(200,90,104,.1);
+  color:#7a2e2e;
+  border-color:rgba(122,46,46,.32);
+  background:rgba(140,52,52,.11);
 }
 
-.role-card h3{font:600 1.1rem Cinzel,serif;margin:18px 0 3px}
-.role-dept{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.role-card p{font-size:.81rem;color:var(--muted);margin:12px 0 18px;flex:1}
-.text-link{font-size:.77rem;color:var(--gold2);font-weight:600}
+.role-card h3{font:600 1.15rem "Bodoni Moda",serif;margin:18px 0 3px;color:var(--text)}
+.role-dept{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.role-card p{font-size:.82rem;color:var(--muted);margin:12px 0 18px;flex:1}
+.text-link{font-size:.77rem;color:var(--gold);font-weight:600}
 
 /* Structure */
-
-.structure,.application{
-  background:linear-gradient(180deg,#0c0c12,#101018,#0c0c12);
+.structure{
+  background:var(--panel);
   border-block:1px solid var(--line);
 }
 
@@ -601,23 +558,23 @@ section{padding:88px 0;position:relative}
 
 .tree-node{
   width:min(380px,100%);
-  border:1px solid rgba(255,255,255,.07);
-  background:linear-gradient(160deg,#171721,#0f0f16);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px -16px rgba(0,0,0,.85);
-  border-radius:15px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  box-shadow:0 8px 20px -12px rgba(31,27,22,.14);
+  border-radius:14px;
   padding:16px 18px;
   text-align:center;
   transition:transform .25s,border-color .25s;
 }
 
-.tree-node:hover{transform:translateY(-3px);border-color:rgba(242,214,133,.35)}
-.tree-node strong{display:block;font:600 .95rem Cinzel,serif}
+.tree-node:hover{transform:translateY(-3px);border-color:rgba(47,74,63,.45)}
+.tree-node strong{display:block;font:600 .95rem "Bodoni Moda",serif}
 .tree-node small{color:var(--muted);font-size:.72rem}
 
 .tree-connector{
   height:30px;
   width:1px;
-  background:linear-gradient(180deg,rgba(242,214,133,.8),rgba(212,175,55,.15));
+  background:rgba(59,38,24,.5);
 }
 
 .tree-branches{
@@ -636,7 +593,7 @@ section{padding:88px 0;position:relative}
   left:10%;
   right:10%;
   height:1px;
-  background:rgba(242,214,133,.35);
+  background:rgba(59,38,24,.5);
 }
 
 .tree-branches .tree-node{padding:15px 9px;position:relative}
@@ -647,64 +604,65 @@ section{padding:88px 0;position:relative}
   left:50%;
   height:16px;
   width:1px;
-  background:rgba(242,214,133,.35);
+  background:rgba(59,38,24,.5);
 }
 
 .tree-branches strong{font-size:.79rem}
 .tree-branches small{font-size:.65rem}
 
 /* Conduct */
-
 .conduct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 
 .conduct-item{
-  border:1px solid rgba(255,255,255,.065);
-  background:linear-gradient(160deg,#161620,#0e0e15);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px -16px rgba(0,0,0,.78);
-  border-radius:15px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  box-shadow:0 8px 22px -14px rgba(31,27,22,.14);
+  border-radius:14px;
   padding:20px 18px;
-  font-size:.8rem;
-  color:#d9d4c9;
+  font-size:.81rem;
+  color:var(--text);
   transition:transform .25s,border-color .25s;
 }
 
-.conduct-item:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.3)}
+.conduct-item:hover{
+  transform:translateY(-4px);
+  border-color:rgba(47,74,63,.45);
+}
 
 .conduct-item span{
   display:block;
-  color:var(--gold2);
-  font:600 .88rem Cinzel,serif;
+  color:var(--brass);
+  font:600 .9rem "Bodoni Moda",serif;
   margin-bottom:9px;
 }
 
 .callout{
   margin-top:24px;
-  border:1px solid rgba(212,175,55,.28);
-  background:linear-gradient(115deg,rgba(212,175,55,.08),#13131c 58%);
-  box-shadow:inset 0 1px 0 rgba(242,214,133,.15),0 16px 36px -18px rgba(0,0,0,.8);
-  border-radius:17px;
+  border:1px solid rgba(47,74,63,.32);
+  background:#7b8d7f;
+  border-radius:15px;
   padding:24px 26px;
 }
 
-.callout h3{font:600 1rem Cinzel,serif;color:var(--gold2);margin:0 0 6px}
-.callout p{font-size:.82rem;color:#d6d0c4;margin:0}
+.callout h3{font:600 1rem "Bodoni Moda",serif;color:var(--gold2);margin:0 0 6px}
+.callout p{font-size:.82rem;color:var(--text);margin:0}
 
 /* Application */
-
 .form-shell{
   max-width:860px;
   margin:auto;
-  border:1px solid rgba(255,255,255,.08);
-  background:linear-gradient(160deg,#171722,#0e0e15);
-  border-radius:23px;
+  border:1px solid rgba(25,14,8,.55);
+  background:linear-gradient(180deg,#4c3c2d 0%,#3d2f23 100%);
+  color:#e8dcc8;
+  border-radius:22px;
   padding:clamp(22px,4vw,42px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--shadow);
+  box-shadow:0 24px 56px -18px rgba(15,8,4,.62),inset 0 1px 0 rgba(235,218,190,.12);
 }
 
 .progress-head{
   display:flex;
   justify-content:space-between;
-  color:var(--muted);
+  color:#cbbba2;
   font-size:.7rem;
   text-transform:uppercase;
   letter-spacing:.12em;
@@ -714,8 +672,7 @@ section{padding:88px 0;position:relative}
 .progress-track{
   height:6px;
   border-radius:99px;
-  background:#07070b;
-  border:1px solid rgba(255,255,255,.05);
+  background:#2a1f16;
   margin:12px 0 22px;
   overflow:hidden;
 }
@@ -724,8 +681,7 @@ section{padding:88px 0;position:relative}
   height:100%;
   width:25%;
   border-radius:99px;
-  background:linear-gradient(90deg,#9e7f1f,#f2d685);
-  box-shadow:0 0 14px rgba(242,214,133,.4);
+  background:#6c9684;
   transition:width .35s var(--spring);
 }
 
@@ -733,132 +689,131 @@ section{padding:88px 0;position:relative}
 
 .step{
   font-size:.67rem;
-  color:#6c6a77;
+  color:#b6a489;
   text-align:center;
   padding:8px 4px;
-  border-bottom:2px solid rgba(255,255,255,.09);
+  border-bottom:2px solid rgba(235,218,190,.16);
   font-weight:600;
   transition:color .2s,border-color .2s;
 }
 
-.step.active{color:var(--gold2);border-color:var(--gold2)}
-.step.done{color:#9fd0aa;border-color:#6caa7b}
+.step.active{color:#9fd1bc;border-color:#6c9684}
+.step.done{color:#d8be94;border-color:#b59464}
 
-.form-stage{animation:panelIn .32s var(--spring)}
-@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-.form-stage h3{font:600 1.2rem Cinzel,serif;margin:0 0 5px}
-.hint{color:var(--muted);font-size:.8rem;margin:0 0 22px}
+.form-stage h3{font:600 1.25rem "Bodoni Moda",serif;margin:0 0 5px;color:#f3eadb}
+.hint{color:#cbbba2;font-size:.81rem;margin:0 0 22px}
 
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
 .field.full{grid-column:1/-1}
-.field label{font-size:.76rem;color:#e3ded4;font-weight:600}
-.required{color:var(--gold2)}
+.field label{font-size:.76rem;color:#eadcc6;font-weight:600}
+.field .muted{color:#b6a489}
+.required{color:#9fd1bc}
 
-input,select,textarea{
+.form-shell input,
+.form-shell select,
+.form-shell textarea{
   width:100%;
-  border:1px solid rgba(255,255,255,.1);
+  border:1px solid rgba(235,218,190,.2);
   border-radius:10px;
-  background:#0a0a10;
-  color:var(--text);
+  background:#2d2219;
+  color:#f1e7d6;
   padding:12px 14px;
   outline:none;
   font-size:.83rem;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
   transition:border-color .2s,box-shadow .2s,background .2s;
 }
 
-input:focus,select:focus,textarea:focus{
-  border-color:rgba(242,214,133,.58);
-  background:#0d0d14;
-  box-shadow:0 0 0 3px rgba(212,175,55,.12);
+.form-shell input:focus,
+.form-shell select:focus,
+.form-shell textarea:focus{
+  border-color:#7fb09b;
+  background:#36291e;
+  box-shadow:0 0 0 3px rgba(108,150,132,.24);
 }
 
-input::placeholder,textarea::placeholder{color:#615f6c}
+.form-shell input::placeholder,
+.form-shell textarea::placeholder{color:#9c896f}
 textarea{min-height:118px;resize:vertical}
-.helper{font-size:.68rem;color:var(--muted)}
+.helper{font-size:.68rem;color:#b6a489}
 
 .role-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 
 .role-choice{
-  border:1px solid rgba(255,255,255,.08);
+  border:1px solid rgba(235,218,190,.18);
   border-radius:13px;
   padding:16px;
-  background:linear-gradient(160deg,#12121b,#0c0c12);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  background:#2d2219;
   text-align:left;
-  color:var(--text);
+  color:#efe4d2;
   transition:transform .2s,border-color .2s,background .2s;
 }
 
-.role-choice:hover{border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+.role-choice:hover{border-color:rgba(159,209,188,.5);transform:translateY(-2px);background:#36291e}
 
 .role-choice.selected{
-  border-color:rgba(242,214,133,.65);
-  background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(212,175,55,.04));
-  box-shadow:inset 0 1px 0 rgba(242,214,133,.2);
+  border-color:#7fb09b;
+  background:#2b4238;
+  box-shadow:inset 0 0 0 1px #7fb09b;
 }
 
-.role-choice strong{display:block;font:600 .88rem Cinzel,serif}
-.role-choice small{color:var(--muted);font-size:.69rem}
+.role-choice strong{display:block;font:600 .9rem "Bodoni Moda",serif;color:#f6eee1}
+.role-choice small{color:#c4b399;font-size:.69rem}
 
 .question{
-  border-top:1px solid rgba(255,255,255,.07);
+  border-top:1px solid rgba(235,218,190,.14);
   padding:14px 0 0;
   margin:16px 0 0;
 }
-.question label{display:block;font-size:.81rem;font-weight:600;margin-bottom:9px;color:#e7e2d8}
-.question-type{display:block;color:var(--gold2);font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+.question label{display:block;font-size:.81rem;font-weight:600;margin-bottom:9px;color:#efe4d2}
+.question-type{display:block;color:#d6b98d;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
 .choice-list{display:grid;gap:7px;margin:9px 0}
-.choice-option{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.025);color:#ddd7cb;font-size:.76rem;cursor:pointer;transition:border-color .2s,background .2s}
-.choice-option:hover{border-color:rgba(242,214,133,.35);background:rgba(212,175,55,.045)}
-.choice-option:has(input:checked){border-color:rgba(242,214,133,.55);background:rgba(212,175,55,.09)}
-.choice-option input{width:auto;margin:3px 0 0;accent-color:var(--gold2);flex-shrink:0;box-shadow:none}
+.choice-option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(235,218,190,.16);border-radius:10px;background:#2d2219;color:#e7dac6;font-size:.78rem;cursor:pointer;transition:border-color .2s,background .2s}
+.choice-option:hover{border-color:rgba(159,209,188,.45);background:#382b20}
+.choice-option:has(input:checked){border-color:#7fb09b;background:#2b4238;color:#f3faf6}
+.choice-option input{width:auto;margin:3px 0 0;accent-color:#6c9684;flex-shrink:0}
 .other-detail{margin-top:10px;min-height:82px}
 .question textarea{min-height:92px}
-.counter{text-align:right;color:var(--muted);font-size:.66rem;margin-top:4px}
+.counter{text-align:right;color:#b6a489;font-size:.66rem;margin-top:4px}
 
 .checkrow{
   display:flex;
   gap:11px;
   align-items:flex-start;
   padding:14px 15px;
-  border:1px solid rgba(255,255,255,.08);
-  background:rgba(255,255,255,.02);
+  border:1px solid rgba(235,218,190,.16);
+  background:#2d2219;
   border-radius:11px;
   margin:10px 0;
-  font-size:.76rem;
-  color:#dad5ca;
+  font-size:.78rem;
+  color:#e7dac6;
 }
 
-.checkrow input{width:auto;margin-top:3px;accent-color:var(--gold);box-shadow:none}
+.checkrow input{width:auto;margin-top:3px;accent-color:#6c9684}
 
 .review-box{
-  border:1px solid rgba(255,255,255,.08);
+  border:1px solid rgba(235,218,190,.18);
   border-radius:13px;
   padding:20px;
-  background:#0a0a10;
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.4);
+  background:#2d2219;
 }
 
-.review-box h4{font:600 .9rem Cinzel,serif;color:var(--gold2);margin:0 0 12px}
-.review-row{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-box h4{font:600 .92rem "Bodoni Moda",serif;color:#9fd1bc;margin:0 0 12px}
+.review-row{padding:10px 0;border-bottom:1px solid rgba(235,218,190,.12);font-size:.78rem;color:#e7dac6;white-space:pre-wrap;overflow-wrap:anywhere}
 .review-row:last-child{border:0}
-.review-row b{display:block;color:var(--muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.review-row b{display:block;color:#b8a68c;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
 
 .notice{
   margin-top:18px;
   padding:15px 17px;
-  border:1px solid rgba(212,175,55,.25);
+  border:1px solid rgba(127,176,155,.36);
   border-radius:12px;
-  background:rgba(212,175,55,.065);
-  color:#d8d0bc;
-  font-size:.76rem;
+  background:#273b32;
+  color:#e4f0ea;
+  font-size:.77rem;
 }
 
-.notice strong{color:var(--gold2)}
+.notice strong{color:#a4d6c0}
 
 .form-actions{
   display:flex;
@@ -867,20 +822,50 @@ textarea{min-height:118px;resize:vertical}
   margin-top:28px;
 }
 
-/* Drafts */
+.form-shell .btn{
+  background:#2d2219;
+  color:#eadcc6;
+  border-color:rgba(235,218,190,.22);
+}
 
+.form-shell .btn:hover{
+  background:#3b2d21;
+  border-color:#7fb09b;
+}
+
+.form-shell .btn.ghost{
+  background:transparent;
+  color:#cbbba2;
+  border-color:rgba(235,218,190,.16);
+}
+
+.form-shell .btn.primary{
+  background:#3a5e4f;
+  color:#f2f7f4;
+  border-color:#64917e;
+}
+
+.form-shell .btn.primary:hover{
+  background:#2d4b3f;
+}
+
+.scenario-group h4{color:#e2c69b}
+
+/* Drafts */
 .saved-panel{
   max-width:860px;
   margin:22px auto 0;
-  border:1px solid rgba(255,255,255,.07);
+  border:1px solid rgba(25,14,8,.55);
   border-radius:18px;
-  background:linear-gradient(160deg,#13131b,#0c0c13);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -20px rgba(0,0,0,.82);
+  background:linear-gradient(180deg,#4c3c2d 0%,#3d2f23 100%);
+  color:#e8dcc8;
+  box-shadow:0 18px 38px -18px rgba(15,8,4,.58);
   padding:22px 24px;
 }
 
 .saved-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.saved-head h3{font:600 1rem Cinzel,serif;margin:0}
+.saved-head h3{font:600 1rem "Bodoni Moda",serif;margin:0;color:#f3eadb}
+.saved-panel .muted{color:#b6a489}
 .draft-list{display:grid;gap:10px;margin-top:16px}
 
 .draft{
@@ -889,13 +874,13 @@ textarea{min-height:118px;resize:vertical}
   justify-content:space-between;
   gap:12px;
   padding:13px 15px;
-  border:1px solid rgba(255,255,255,.07);
-  background:rgba(255,255,255,.02);
+  border:1px solid rgba(235,218,190,.16);
+  background:#2d2219;
   border-radius:11px;
   transition:border-color .2s;
 }
 
-.draft:hover{border-color:rgba(212,175,55,.25)}
+.draft:hover{border-color:rgba(47,74,63,.4)}
 .draft strong{font-size:.81rem}
 .draft small{display:block;color:var(--muted);font-size:.68rem}
 .draft-actions{display:flex;gap:7px;flex-wrap:wrap}
@@ -911,30 +896,28 @@ textarea{min-height:118px;resize:vertical}
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
   padding:30px 0 46px;
-  background:rgba(5,5,9,.94);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
+  background:rgba(99,82,61,.97);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
 }
 .application.application-open{display:block;animation:applicationFade .22s ease-out}
 @keyframes applicationFade{from{opacity:0}to{opacity:1}}
 .application .wrap{width:min(960px,calc(100% - 36px))}
 .application-close-row{display:flex;justify-content:flex-end;margin:0 auto 12px;width:min(960px,calc(100% - 36px))}
-.application-close{border:1px solid rgba(255,255,255,.13);background:#171720;color:var(--text);border-radius:999px;padding:8px 14px;font-size:.75rem}
-.application-close:hover{border-color:rgba(242,214,133,.5);color:var(--gold2)}
+.application-close{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.75rem;box-shadow:0 4px 12px -6px rgba(31,27,22,.18)}
+.application-close:hover{border-color:var(--gold);color:var(--gold2)}
 .application .section-head{margin-bottom:22px}
-.application .form-shell{max-height:none}
 .scenario-group{margin-top:14px}
 .scenario-group h4{margin:0 0 4px!important}
 
 /* Modal */
-
 .modal-backdrop{
   position:fixed;
   inset:0;
   z-index:55;
-  background:rgba(4,4,8,.8);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
+  background:rgba(31,27,22,.48);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
   display:grid;
   place-items:center;
   padding:20px;
@@ -955,10 +938,10 @@ textarea{min-height:118px;resize:vertical}
   max-height:86vh;
   overflow:auto;
   -webkit-overflow-scrolling:touch;
-  border:1px solid rgba(212,175,55,.32);
+  border:1px solid var(--line);
   border-radius:20px;
-  background:linear-gradient(160deg,#171720,#0e0e15);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 90px -15px rgba(0,0,0,.95);
+  background:var(--surface);
+  box-shadow:0 28px 70px -20px rgba(31,27,22,.34);
   padding:28px;
   transform:translateY(12px) scale(.98);
   transition:transform .3s var(--spring);
@@ -966,24 +949,23 @@ textarea{min-height:118px;resize:vertical}
 
 .modal-backdrop.open .modal{transform:translateY(0) scale(1)}
 .modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
-.modal h2{font:600 1.5rem Cinzel,serif;margin:6px 0 4px}
-.modal h4{font:600 .84rem Cinzel,serif;color:var(--gold2);margin:22px 0 8px}
-.modal ul{padding-left:20px;color:#dad5cb;font-size:.82rem}
+.modal h2{font:600 1.5rem "Bodoni Moda",serif;margin:6px 0 4px;color:var(--text)}
+.modal h4{font:600 .86rem "Bodoni Moda",serif;color:var(--brass);margin:22px 0 8px}
+.modal ul{padding-left:20px;color:var(--text);font-size:.82rem}
 .modal li{margin:7px 0}
 
 .close{
-  border:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  background:var(--panel);
   border-radius:9px;
   color:var(--text);
   padding:8px 12px;
   font-size:.77rem;
 }
 
-.close:hover{border-color:rgba(212,175,55,.45);color:var(--gold2)}
+.close:hover{border-color:var(--gold);color:var(--gold2)}
 
 /* Toast */
-
 .toast{
   position:fixed;
   z-index:70;
@@ -992,32 +974,39 @@ textarea{min-height:118px;resize:vertical}
   transform:translate(-50%,12px);
   opacity:0;
   pointer-events:none;
-  background:rgba(20,18,13,.95);
-  backdrop-filter:blur(14px);
-  border:1px solid rgba(242,214,133,.4);
-  box-shadow:0 16px 36px -10px rgba(0,0,0,.85);
+  background:var(--gold2);
   border-radius:999px;
-  padding:11px 18px;
-  color:var(--gold2);
+  padding:11px 19px;
+  color:#e7dfd0;
   font-size:.77rem;
   font-weight:500;
+  box-shadow:0 12px 28px -10px rgba(31,27,22,.38);
   transition:opacity .22s,transform .22s var(--spring);
 }
 
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Scroll reveals */
-
-.reveal{
-  opacity:0;
-  transform:translateY(15px);
-  transition:opacity .55s var(--spring),transform .55s var(--spring);
-  transition-delay:var(--d,0ms);
+@keyframes elysiumReveal{
+  from{opacity:.82;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-.reveal.in-view{opacity:1;transform:translateY(0)}
+.reveal{opacity:1;transform:none;transition:none}
+.reveal.in-view{
+  animation:elysiumReveal .68s cubic-bezier(.2,.7,.25,1) both;
+  animation-delay:var(--d,0ms);
+}
 
 /* Responsive */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 
 @media(max-width:900px){
   .role-grid{grid-template-columns:repeat(2,1fr)}
@@ -1029,7 +1018,6 @@ textarea{min-height:118px;resize:vertical}
 
 @media(max-width:760px){
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-
   .dock-wrap{
     top:auto;
     bottom:calc(14px + env(safe-area-inset-bottom));
@@ -1038,34 +1026,19 @@ textarea{min-height:118px;resize:vertical}
     display:flex;
     justify-content:center;
   }
-
-  .dock{
-    max-width:100%;
-    overflow-x:auto;
-    scrollbar-width:none;
-  }
-
+  .dock{max-width:100%;overflow-x:auto;scrollbar-width:none}
   .dock::-webkit-scrollbar{display:none}
-  .dock-link{
-    min-width:44px;
-    min-height:44px;
-    padding:10px 12px;
-    gap:0;
-    justify-content:center;
-  }
+  .dock-link{min-width:44px;min-height:44px;padding:10px 12px;gap:0;justify-content:center}
   .dock-link span{display:none}
   .dock-link svg{width:18px;height:18px}
   .dock-sep{margin:0 3px}
   .dock-drafts{min-height:44px;padding:0 13px}
   .dock-drafts .draft-label{display:none}
-
   .hero{padding:56px 0 42px}
   .hero-server-icon{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
   section{padding:44px 0}
   .section-head{margin-bottom:24px}
   .filters{margin:16px 0 18px}
-
-  /* Horizontal snap carousel for roles to avoid tall vertical webtoon scroll */
   .swipe-hint{display:block}
   .role-grid{
     display:flex;
@@ -1078,47 +1051,30 @@ textarea{min-height:118px;resize:vertical}
     scrollbar-width:none;
   }
   .role-grid::-webkit-scrollbar{display:none}
-  .role-card{
-    flex:0 0 min(82vw,320px);
-    scroll-snap-align:start;
-    min-height:205px;
-    padding:18px 18px 16px;
-  }
+  .role-card{flex:0 0 min(82vw,320px);scroll-snap-align:start;min-height:205px;padding:18px 18px 16px}
   .role-card h3{margin:12px 0 2px;font-size:1.02rem}
   .role-card p{margin:8px 0 12px;font-size:.77rem}
-
-  /* Tight 2-column conduct grid */
   .conduct-grid{grid-template-columns:repeat(2,1fr);gap:9px}
-  .conduct-item{padding:12px 12px;font-size:.72rem;line-height:1.45;border-radius:12px}
+  .conduct-item{padding:12px;font-size:.72rem;line-height:1.45;border-radius:12px}
   .conduct-item span{font-size:.76rem;margin-bottom:4px}
   .callout{margin-top:14px;padding:16px 18px}
-
-  /* Compact hierarchy tree */
   .tree-connector{height:18px}
-  .tree-node{padding:12px 12px}
+  .tree-node{padding:12px}
   .tree-branches{gap:8px;padding-top:0}
   .tree-branches .tree-node{padding:11px 8px}
   .tree-branches strong{font-size:.72rem}
   .tree-branches small{font-size:.6rem}
-
-  /* Prevent iOS Safari auto-zoom on form inputs */
   input,select,textarea{font-size:16px}
-
-  /* Bottom-sheet modal on mobile */
   .modal-backdrop{align-items:flex-end;padding:0}
   .modal{
     width:100%;
     max-height:88dvh;
     border-radius:24px 24px 0 0;
-    border-bottom:none;
-    border-left:none;
-    border-right:none;
+    border-bottom:none;border-left:none;border-right:none;
     padding:24px 20px calc(24px + env(safe-area-inset-bottom));
     transform:translateY(100%);
   }
   .modal-backdrop.open .modal{transform:translateY(0)}
-
-  /* Sticky close bar in application overlay */
   .application{padding:0 0 calc(32px + env(safe-area-inset-bottom))}
   .application-close-row{
     position:sticky;
@@ -1127,15 +1083,13 @@ textarea{min-height:118px;resize:vertical}
     width:100%;
     margin:0 0 16px;
     padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
-    background:rgba(8,8,12,.85);
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-    border-bottom:1px solid rgba(255,255,255,.06);
+    background:rgba(99,82,61,.96);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
   }
-
   .steps{gap:4px}
   .step{font-size:.62rem;padding:8px 2px}
-
   .toast{
     bottom:calc(84px + env(safe-area-inset-bottom));
     width:max-content;
@@ -1146,19 +1100,9 @@ textarea{min-height:118px;resize:vertical}
 
 @media(max-width:560px){
   .wrap{width:calc(100% - 28px)}
-  .hero h1{
-    font-size:clamp(2.5rem,12.5vw,3.4rem);
-    letter-spacing:.08em;
-    margin:14px 0 8px;
-  }
+  .hero h1{font-size:clamp(2.5rem,12.5vw,3.4rem);letter-spacing:.08em;margin:14px 0 8px}
   .founder-signature{margin:8px auto 18px}
-  .hero-actions{
-    flex-direction:column;
-    width:100%;
-    max-width:290px;
-    margin:20px auto 0;
-    gap:10px;
-  }
+  .hero-actions{flex-direction:column;width:100%;max-width:290px;margin:20px auto 0;gap:10px}
   .hero-actions .btn{width:100%}
   .stats{margin-top:28px;gap:6px;padding-top:18px}
   .stat b{font-size:1.4rem}
@@ -1174,14 +1118,7 @@ textarea{min-height:118px;resize:vertical}
   .saved-panel{padding:18px}
 }
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
-  }
-  .reveal{opacity:1!important;transform:none!important}
-}
+.hero .stats{display:none!important}
 </style>
 </head>
 
@@ -1276,7 +1213,7 @@ textarea{min-height:118px;resize:vertical}
 <div class="eyebrow">I · Overview &amp; positions</div>
 <h2>Staff Hierarchy</h2>
 <div class="ornament"></div>
-<p>Explore the authority, permissions, responsibilities and expectations attached to every position.</p>
+<p>Every position has its place, its privileges and its responsibilities. Discover what comes with each.</p>
 </div>
 
 <div class="filters reveal">
@@ -1299,41 +1236,41 @@ textarea{min-height:118px;resize:vertical}
 <div class="eyebrow">Reporting relationships</div>
 <h2>How Elysium is organised</h2>
 <div class="ornament"></div>
-<p>Administration sits above the staff structure. Archivists oversee the staff team. Chasseurs handle general moderation while the four specialist departments operate within their own areas of responsibility.</p>
+<p>Every organisation needs a little order. The Archivists oversee the staff, the Chasseurs keep watch, and the specialist departments tend to their respective affairs.</p>
 </div>
 
 <div class="tree reveal">
 
-<div class="tree-node" style="border-color:rgba(154,128,213,.45)">
-<strong style="color:#b097e8">ARCHIVISTS</strong>
+<div class="tree-node" style="border-color:rgba(59,38,24,.45)">
+<strong style="color:#3b2618">ARCHIVISTS</strong>
 <small>Senior moderation · Staff oversight and escalation</small>
 </div>
 
 <div class="tree-connector"></div>
 
 <div class="tree-branches">
-<div class="tree-node" style="border-color:rgba(213,107,145,.42)">
-<strong style="color:#e482a7">CHASSEURS</strong>
+<div class="tree-node" style="border-color:rgba(110,47,57,.45)">
+<strong style="color:#6e2f39">CHASSEURS</strong>
 <small>General moderation</small>
 </div>
 
-<div class="tree-node" style="border-color:rgba(130,168,196,.38)">
-<strong style="color:#8cb3cf">CURATORS</strong>
+<div class="tree-node" style="border-color:rgba(43,66,77,.45)">
+<strong style="color:#2b424d">CURATORS</strong>
 <small>Community</small>
 </div>
 
-<div class="tree-node" style="border-color:rgba(124,185,196,.38)">
-<strong style="color:#83c3ce">SCRIBES</strong>
+<div class="tree-node" style="border-color:rgba(38,69,64,.45)">
+<strong style="color:#264540">SCRIBES</strong>
 <small>Communications</small>
 </div>
 
-<div class="tree-node" style="border-color:rgba(211,160,95,.38)">
-<strong style="color:#dda967">ARTISANS</strong>
+<div class="tree-node" style="border-color:rgba(84,51,24,.48)">
+<strong style="color:#543318">ARTISANS</strong>
 <small>Creative</small>
 </div>
 
-<div class="tree-node" style="border-color:rgba(170,145,210,.38)">
-<strong style="color:#b49bdc">THE MASQUERARDE</strong>
+<div class="tree-node" style="border-color:rgba(68,52,82,.45)">
+<strong style="color:#443452">THE MASQUERARDE</strong>
 <small>Events</small>
 </div>
 </div>
@@ -1351,15 +1288,10 @@ textarea{min-height:118px;resize:vertical}
 <div class="eyebrow">III · Standards of Elysium</div>
 <h2>Staff Conduct &amp; Expectations</h2>
 <div class="ornament"></div>
-<p>Every staff member is expected to uphold the same baseline of professionalism, fairness and accountability.</p>
+<p>Being part of the team means looking out for the community, helping where you can and treating everyone fairly.</p>
 </div>
 
 <div class="conduct-grid" id="conductGrid"></div>
-
-<div class="callout reveal">
-<h3>Accountability</h3>
-<p>Staff members are expected to remain active and fulfil their departmental responsibilities. Misuse of permissions, repeated misconduct or failure to carry out assigned duties may result in an internal review and appropriate administrative action.</p>
-</div>
 
 </div>
 </section>
@@ -1371,10 +1303,10 @@ textarea{min-height:118px;resize:vertical}
 <div class="wrap">
 
 <div class="section-head reveal">
-<div class="eyebrow">Official recruitment portal</div>
+<div class="eyebrow">Join the team</div>
 <h2 id="applyHeading">Staff Application</h2>
 <div class="ornament"></div>
-<p>Complete the four stages carefully. Your progress is saved as a private draft in this browser. Submit your completed application directly to the Elysium review queue.</p>
+<p>Four little steps stand between you and your place in Elysium. Take your time, answer honestly, and don't mistake experience for everything.</p>
 </div>
 
 <div class="form-shell reveal">
@@ -1400,7 +1332,7 @@ textarea{min-height:118px;resize:vertical}
 <!-- STAGE 1 -->
 
 <div class="form-stage" data-stage="1">
-<h3>Choose your position</h3>
+<h3>Pick your role</h3>
 <p class="hint">Select one of the five positions currently open for recruitment.</p>
 <div class="role-choice-grid" id="roleChoices"></div>
 </div>
@@ -1408,8 +1340,8 @@ textarea{min-height:118px;resize:vertical}
 <!-- STAGE 2 -->
 
 <div class="form-stage hidden" data-stage="2">
-<h3>Applicant profile</h3>
-<p class="hint">Provide accurate details so the Elysium staff team can identify and contact you.</p>
+<h3>About you</h3>
+<p class="hint">First things first. Tell us a little about yourself.</p>
 
 <div class="field-grid">
 
@@ -1429,9 +1361,8 @@ textarea{min-height:118px;resize:vertical}
 </div>
 
 <div class="field full">
-<label for="experience">Previous experience <span class="muted">(optional)</span></label>
+<label for="experience">Have you crossed paths with something like this before? Tell us about it, if you have. <span class="muted">(optional)</span></label>
 <textarea id="experience" maxlength="1800" placeholder="Share any previous staff, moderation, or community experience. You can leave this blank if you have none."></textarea>
-<span class="helper">Previous experience is helpful context, but it is not a requirement.</span>
 </div>
 
 </div>
@@ -1440,23 +1371,18 @@ textarea{min-height:118px;resize:vertical}
 <!-- STAGE 3 -->
 
 <div class="form-stage hidden" data-stage="3">
-<h3 id="scenarioHeading">Department scenarios</h3>
+<h3 id="scenarioHeading">Situations & decisions</h3>
 <p class="hint" id="scenarioHint">Complete three situational judgement questions, then answer two descriptive questions. Choose the option that best reflects your approach, or select Other to add your own response.</p>
 
 <div id="scenarioFields"></div>
 
-<div class="field" style="margin-top:20px">
-<label for="portfolio">Portfolio / relevant links (optional)</label>
-<input id="portfolio" type="url" placeholder="https://...">
-<span class="helper">Especially useful for Artisans, but optional for every role.</span>
-</div>
 </div>
 
 <!-- STAGE 4 -->
 
 <div class="form-stage hidden" data-stage="4">
-<h3>Conduct agreement &amp; final review</h3>
-<p class="hint">Review your answers and confirm that you understand the responsibilities attached to this position.</p>
+<h3>Almost there</h3>
+<p class="hint">One last look. Make sure everything is in order before sending your application our way.</p>
 
 <div id="reviewContent" class="review-box"></div>
 
@@ -1476,7 +1402,7 @@ textarea{min-height:118px;resize:vertical}
 </label>
 
 <div class="notice">
-<strong>Submission status:</strong>
+<strong>Before you submit:</strong>
 Your completed application will be recorded in the Elysium application register and forwarded to the staff review channel.
 </div>
 </div>
@@ -1542,7 +1468,7 @@ Your completed application will be recorded in the Elysium application register 
 <ul id="modalResponsibilities"></ul>
 
 <h4>Expectations</h4>
-<p id="modalExpectations" style="font-size:.82rem;color:#dad5cb"></p>
+<p id="modalExpectations" style="font-size:.82rem;color:var(--text)"></p>
 
 <div id="modalAction" style="margin-top:22px"></div>
 
@@ -1565,7 +1491,7 @@ name:'Archivists',
 dept:'Senior Moderation',
 authority:'Highest staff position',
 status:'closed',
-accent:'#9a80d5',
+accent:'#51426b',
 icon:'◈',
 summary:'Senior moderators who supervise the moderation team, review escalations and handle situations requiring expanded moderation authority.',
 permissions:[
@@ -1594,7 +1520,7 @@ name:'Chasseurs',
 dept:'General Moderation',
 authority:'General staff moderation',
 status:'open',
-accent:'#d56b91',
+accent:'#823a4f',
 icon:'✦',
 summary:'The primary moderation team responsible for enforcing server rules and maintaining a respectful environment.',
 permissions:[
@@ -1618,7 +1544,7 @@ name:'Curators',
 dept:'Community Management',
 authority:'Community engagement & reporting',
 status:'open',
-accent:'#82a8c4',
+accent:'#355061',
 icon:'✧',
 summary:'Community stewards who keep conversations active, welcome members and maintain community decorum without holding disciplinary permissions.',
 permissions:[
@@ -1645,7 +1571,7 @@ name:'Scribes',
 dept:'Communications',
 authority:'Announcement management',
 status:'open',
-accent:'#7cb9c4',
+accent:'#2c5658',
 icon:'✎',
 summary:'The official communicators of Elysium, responsible for publishing accurate, clear and timely announcements.',
 permissions:[
@@ -1669,7 +1595,7 @@ name:'Artisans',
 dept:'Creative Management',
 authority:'Designated art-channel management',
 status:'open',
-accent:'#d3a05f',
+accent:'#7a4f21',
 icon:'❖',
 summary:'Creative-space managers who maintain and organise Elysium’s art-related channels and encourage artistic participation.',
 permissions:[
@@ -1694,7 +1620,7 @@ name:'The Masquerarde',
 dept:'Event Management',
 authority:'Discord event coordination',
 status:'open',
-accent:'#aa91d2',
+accent:'#54476e',
 icon:'✧',
 summary:'Event planners responsible for creating memorable activities and coordinating the practical details of community events.',
 permissions:[
@@ -1715,14 +1641,14 @@ expect:'The Masquerarde should plan ahead, communicate schedule changes promptly
 ];
 
 const CONDUCT=[
-'Treat every member respectfully, regardless of rank or personal relationship.',
-'Remain impartial and assess situations using evidence rather than assumptions.',
-'Use assigned permissions only for legitimate role-related purposes.',
-'Communicate professionally with members and fellow staff.',
-'Fulfil the responsibilities attached to your position and communicate when unavailable.',
-'Respect the escalation structure and do not claim authority you have not been given.',
-'Keep internal staff discussions, reports and applicant information confidential.',
-'Never use staff authority to settle personal disagreements or retaliate.'
+"Courtesy above rank. Treat every member with respect, regardless of title or personal ties.",
+"Let evidence prevail. Judge impartially, never by assumption or favour.",
+"Power with purpose. Use your permissions only for legitimate duties.",
+"Mind your words. Keep all communication composed and professional.",
+"Honour your duties. Fulfil your role and communicate any absence.",
+"Respect the hierarchy. Never claim authority beyond your station.",
+"Keep secrets sacred. Protect staff discussions, reports and applicant information.",
+"Settle no scores. Never use your authority for retaliation or personal disputes."
 ];
 
 const QUESTIONS={
@@ -2199,12 +2125,12 @@ function renderQuestions(restoreAnswers=[]){
   if(!role||role.status!=='open')return;
 
   const set=QUESTIONS[selected];
-  $('#scenarioHeading').textContent=`${role.name} · Department scenarios`;
-  $('#scenarioHint').textContent='First, choose the response that best reflects your judgement in each situation. Select Other if you would approach it differently and add an explanation if you wish. Then complete both descriptive questions.';
+  $('#scenarioHeading').textContent=`${role.name} · Situations & decisions`;
+  $('#scenarioHint').textContent="Not everything goes according to plan. Let's see how you handle a few situations.";
 
   const choiceMarkup=set.choice.map((item,i)=>`
     <section class="question">
-      <span class="question-type">Situational judgement · ${String(i+1).padStart(2,'0')} of 03</span>
+      <span class="question-type">${String(i+1).padStart(2,'0')} of 03</span>
       <label>${i+1}. ${esc(item.q)}</label>
       <div class="choice-list">
         ${item.options.map((option,j)=>`
@@ -2221,7 +2147,7 @@ function renderQuestions(restoreAnswers=[]){
 
   const descriptiveMarkup=set.descriptive.map((question,i)=>`
     <section class="question">
-      <span class="question-type">Descriptive response · 0${i+1} of 02</span>
+      <span class="question-type">0${i+1} of 02</span>
       <label for="answer${i+3}">${i+4}. ${esc(question)}</label>
       <textarea id="answer${i+3}" data-descriptive="${i}" maxlength="2200" placeholder="Write a considered response…"></textarea>
       <div class="counter"><span id="count${i+3}">0</span> / 2200</div>
@@ -2277,7 +2203,6 @@ function collect(){
       country:value('country'),
       experience:value('experience'),
       answers:[],
-      portfolio:value('portfolio'),
       updatedAt:new Date().toISOString()
     };
   }
@@ -2310,7 +2235,6 @@ function collect(){
     country:value('country'),
     experience:value('experience'),
     answers,
-    portfolio:value('portfolio'),
     updatedAt:new Date().toISOString()
   };
 }
@@ -2363,17 +2287,6 @@ function validate(n){
     }else if(missingDescriptiveIndex!==undefined){
       message='Complete both descriptive responses before continuing.';
       focusTarget=$(`#answer${missingDescriptiveIndex}`);
-    }else if(value('portfolio')){
-      try{
-        const url=new URL(value('portfolio'));
-        if(!['http:','https:'].includes(url.protocol)){
-          message='Portfolio links must use HTTP or HTTPS.';
-          focusTarget=$('#portfolio');
-        }
-      }catch{
-        message='Enter a valid portfolio URL.';
-        focusTarget=$('#portfolio');
-      }
     }
   }
 
@@ -2461,7 +2374,7 @@ function renderReview(){
     ['Discord username',data.discordName],
     ['Discord Name',data.discordDisplayName],
     ['Country',data.country],
-    ['Previous experience',data.experience||'Not provided'],
+    ['Have you crossed paths with something like this before? Tell us about it, if you have.',data.experience||'Not provided'],
 
     ...data.answers.map((answer,i)=>[
       `${answer.type==='choice'?'Situational judgement':'Descriptive response'} ${answer.type==='choice'?i+1:i-2}`,
@@ -2469,7 +2382,6 @@ function renderReview(){
         ? `${answer.answer||'Not answered'}${answer.choice===3&&answer.otherDetail?`\nAdditional explanation: ${answer.otherDetail}`:''}`
         : answer.answer||'Not answered'
     ]),
-    ['Portfolio',data.portfolio||'Not provided']
   ];
 
   $('#reviewContent').innerHTML=`
@@ -2573,7 +2485,6 @@ function loadDraft(id){
     discordDisplayName:draft.discordDisplayName,
     country:draft.country,
     experience:draft.experience,
-    portfolio:draft.portfolio
   };
 
   Object.entries(fields).forEach(([id,val])=>{
@@ -2683,15 +2594,15 @@ function markdown(data){
     `**Position:** ${data.roleName} · ${data.department}`,
     `**Prepared:** ${new Date().toLocaleString()}`,
     '',
-    '## Applicant profile',
+    '## About you',
     `- **Discord username:** ${data.discordName}`,
     `- **Discord Name:** ${data.discordDisplayName}`,
     `- **Country:** ${data.country}`,
     '',
-    '**Previous experience:**',
+    '**Have you crossed paths with something like this before? Tell us about it, if you have.:**',
     data.experience||'Not provided',
     '',
-    '## Department scenarios',
+    '## Situations & decisions',
     '### Part A · Situational judgement',
     ...(data.answers||[]).filter(answer=>answer.type==='choice').flatMap((answer,i)=>[
       `**${i+1}. ${answer.question}**`,
@@ -2705,7 +2616,6 @@ function markdown(data){
       answer.answer||'Not answered',
       ''
     ]),
-    ...(data.portfolio?[`**Portfolio:** ${data.portfolio}`]:[]),
     '',
     '*Applicant confirms agreement with Elysium Staff Conduct, permissions and escalation standards.*'
   ].join('\n');
@@ -2863,8 +2773,7 @@ const profileFields=[
   'discordName',
   'discordDisplayName',
   'country',
-  'experience',
-  'portfolio'
+  'experience'
 ];
 
 profileFields.forEach(id=>{
